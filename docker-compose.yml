@@ -1,0 +1,32 @@
+# `docker compose up` starts everything. The first start downloads the embedding
+# model (about 1.2 GB) and indexes the documents in data/raw.
+name: tender-assistant
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.3-pg18
+    environment:
+      POSTGRES_USER: tender
+      POSTGRES_PASSWORD: tender
+      POSTGRES_DB: tender
+    ports: ["127.0.0.1:5544:5432"]
+    volumes: ["db:/var/lib/postgresql"]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "tender", "-h", "127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  ollama:
+    image: ollama/ollama:0.40.25
+    ports: ["127.0.0.1:11435:11434"]
+    volumes: ["ollama:/root/.ollama"]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  db:
+  ollama:
