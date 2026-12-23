@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}İz {{ trace.id }}{% endblock %}
+{% block content %}
+<section>
+  <h2>{{ trace.question }}</h2>
+  <p class="muted">{{ trace.created_at.strftime("%Y-%m-%d %H:%M") }}, {{ trace.spec_key }} {{ trace.version_date }} sürümü</p>
+  <div class="scroll"><table>
+    <tr><th>Sonuç</th><td>{{ trace.outcome }}{% if trace.detail %}: {{ trace.detail }}{% endif %}</td></tr>
+    <tr><th>Model çıktısı</th><td>{{ trace.answer or "(boş)" }}</td></tr>
+    <tr><th>Model</th><td>{{ trace.model }}</td></tr>
+    <tr><th>Token</th><td>{{ trace.input_tokens }} girdi, {{ trace.output_tokens }} çıktı</td></tr>
+    <tr><th>Maliyet</th><td>{{ "$%.4f" | format(trace.cost_usd) if trace.cost_usd is not none else "bilinmiyor" }}</td></tr>
+    <tr><th>Süre</th><td>{{ "%.1f" | format(trace.duration_ms / 1000) }} sn</td></tr>
+  </table></div>
+</section>
+<section>
+  <h2>Modele verilen parçalar ({{ trace.search_mode }})</h2>
+  <p class="muted">Sıra boşsa o arama bu parçayı ilk adaylar arasında bulmadı.</p>
+  <div class="scroll"><table>
+    <tr><th>#</th><th>Madde</th><th class="num">RRF</th><th class="num">Vektör sırası</th><th class="num">Benzerlik</th><th class="num">Kelime sırası</th><th class="num">ts_rank</th><th>Kullanıldı</th></tr>
+    {% for c in trace.retrieved %}
+    <tr><td>{{ loop.index }}</td>
+      <td><details><summary>{{ c.number }} {{ c.title }}{{ " (soruda geçiyor)" if c.direct }}</summary><p class="clause">{{ c.text }}</p></details></td>
+      <td class="num">{{ "%.4f" | format(c.score) }}</td>
+      <td class="num">{{ c.vector_rank or "" }}</td>
+      <td class="num">{{ "%.3f" | format(c.vector_score) if c.vector_score is not none }}</td>
+      <td class="num">{{ c.keyword_rank or "" }}</td>
+      <td class="num">{{ "%.3f" | format(c.keyword_score) if c.keyword_score is not none }}</td>
+      <td>{{ "evet" if c.chunk_id in trace.source_ids }}</td></tr>
+    {% endfor %}
+  </table></div>
+</section>
+{% endblock %}

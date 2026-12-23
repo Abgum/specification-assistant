@@ -35,6 +35,7 @@ def ingest(
     title: str,
     version_date: date,
     max_chars: int,
+    filename: str | None = None,
 ) -> IngestResult:
     """Store a document. The same content is never processed twice.
 
@@ -73,7 +74,7 @@ def ingest(
             spec_key,
             title,
             version_date,
-            path.name,
+            filename or path.name,
             sha256,
             source.page_count,
             source.pages_are_approximate,
