@@ -22,7 +22,7 @@ from tender_assistant.retrieval import find_document
 
 def clause(number: str, body: str, title: str = "Başlık") -> StoredClause:
     article, paragraph = number.split(".")
-    return StoredClause(int(article), int(paragraph), title, 1, body)
+    return StoredClause(int(article), int(paragraph), title, "s. 1", body)
 
 
 INSURANCE = "Yüklenici inşaat sigortasını işe başlamadan yaptırmak zorundadır."

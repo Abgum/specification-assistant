@@ -36,7 +36,7 @@ _DUTY = re.compile(
 class Requirement:
     number: str
     title: str
-    page: int | None
+    page_label: str
     text: str
 
 
@@ -47,7 +47,7 @@ def select_requirements(clauses: list[StoredClause]) -> list[Requirement]:
         duties = [s for s in _SENTENCE_END.split(clause.rule) if _DUTY.search(tr_lower(s))]
         if duties:
             requirements.append(
-                Requirement(clause.number, clause.title, clause.page, " ".join(duties))
+                Requirement(clause.number, clause.title, clause.page_label, " ".join(duties))
             )
     return requirements
 
@@ -121,7 +121,9 @@ class OfferReport:
 def check_offer(
     llm: LLMProvider, settings: Settings, requirements: list[Requirement], offer: str
 ) -> OfferReport:
+    """Raise LLMError only if no batch could be evaluated; otherwise report the gaps."""
     report = OfferReport()
+    failures: list[LLMError] = []
     model = settings.llm.answer_model
     for start in range(0, len(requirements), BATCH_SIZE):
         batch = dict(enumerate(requirements[start : start + BATCH_SIZE], start=start + 1))
@@ -136,6 +138,7 @@ def check_offer(
             result = llm.complete(model=model, system=SYSTEM_PROMPT, user=message, schema=Verdicts)
         except LLMError as error:
             problem = f"Değerlendirilemedi: {error}"
+            failures.append(error)
         else:
             verdicts = {verdict.requirement_id: verdict for verdict in result.output.verdicts}
             cost = cost_usd(settings, model, result.input_tokens, result.output_tokens)
@@ -149,6 +152,8 @@ def check_offer(
                 if verdict
                 else Finding(requirement, "check", requirement.title, problem)
             )
+    if failures and len(failures) * BATCH_SIZE >= len(requirements):
+        raise failures[0]
     return report
 
 

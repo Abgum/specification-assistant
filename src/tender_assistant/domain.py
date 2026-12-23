@@ -59,6 +59,13 @@ class Chunk:
     search_text: str
 
 
+def page_label(page: int | None, approximate: bool) -> str:
+    """``s. 12`` for a PDF, ``s. ~12`` for a DOCX, whose pages are only a hint."""
+    if page is None:
+        return "sayfa bilgisi yok"
+    return f"s. {'~' if approximate else ''}{page}"
+
+
 @dataclass(frozen=True)
 class RetrievedChunk:
     """A stored chunk with the reason it was retrieved."""
@@ -80,6 +87,4 @@ class RetrievedChunk:
 
     @property
     def page_label(self) -> str:
-        if self.page is None:
-            return "sayfa bilgisi yok"
-        return f"s. {'~' if self.pages_are_approximate else ''}{self.page}"
+        return page_label(self.page, self.pages_are_approximate)

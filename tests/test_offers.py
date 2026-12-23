@@ -23,7 +23,7 @@ from tender_assistant.providers.llm import FakeLLM, LLMError, LLMResult, build_l
 from tests.helpers import NEW
 
 OFFERS = Path(__file__).parent.parent / "data" / "offers"
-INSURANCE = Requirement("9.1", "Sigorta", 4, "Yüklenici sigorta yaptırmak zorundadır.")
+INSURANCE = Requirement("9.1", "Sigorta", "s. 4", "Yüklenici sigorta yaptırmak zorundadır.")
 OFFER = "İş programı on beş gün içinde sunulacaktır."
 
 
@@ -46,7 +46,7 @@ def verdict(status: str, quote: str = "", words: tuple[str, ...] = (), key: int 
 @pytest.fixture(scope="module")
 def requirements() -> dict[str, Requirement]:
     clauses = [
-        StoredClause(c.article, c.paragraph, c.title, c.page, c.text)
+        StoredClause(c.article, c.paragraph, c.title, f"s. {c.page}", c.text)
         for c in parse_clauses(read_document(NEW).paragraphs)
     ]
     return {r.number: r for r in select_requirements(clauses)}

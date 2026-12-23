@@ -15,6 +15,7 @@ from pydantic import BaseModel
 
 from tender_assistant.config import Settings
 from tender_assistant.db import Connection, many, one
+from tender_assistant.domain import page_label
 from tender_assistant.prompting import DATA_RULE, data_block
 from tender_assistant.providers.llm import LLMError, LLMProvider
 from tender_assistant.text import squash, strip_annotations, tr_lower
@@ -32,7 +33,7 @@ class StoredClause:
     article: int
     paragraph: int
     title: str
-    page: int | None
+    page_label: str
     body: str
 
     @property
@@ -71,11 +72,21 @@ class Change:
 def load_clauses(connection: Connection, document_id: int) -> list[StoredClause]:
     rows = many(
         connection,
-        """SELECT article, paragraph, title, page, body FROM clauses
-           WHERE document_id = %s ORDER BY article, paragraph""",
+        """SELECT c.article, c.paragraph, c.title, c.body, c.page, d.pages_are_approximate
+           FROM clauses c JOIN documents d ON d.id = c.document_id
+           WHERE d.id = %s ORDER BY c.article, c.paragraph""",
         document_id,
     )
-    return [StoredClause(**row) for row in rows]
+    return [
+        StoredClause(
+            row["article"],
+            row["paragraph"],
+            row["title"],
+            page_label(row["page"], row["pages_are_approximate"]),
+            row["body"],
+        )
+        for row in rows
+    ]
 
 
 def compare(old: list[StoredClause], new: list[StoredClause]) -> list[Change]:
