@@ -10,7 +10,6 @@
   </select>
 </label>
 {% endmacro %}
-{% macro page_of(c) %}{% if c.page %}, s. {{ c.page }}{% endif %}{% endmacro %}
 
 {% block content %}
 {% if not documents %}
@@ -77,7 +76,7 @@
     </form>
     {% endif %}
     {% for article, before, after in comparison.titles %}
-    <details><summary><strong>Madde {{ article }}</strong> <span class="tag changed">başlık değişti</span></summary>
+    <details open><summary><strong>Madde {{ article }}</strong> <span class="tag changed">başlık değişti</span></summary>
       <p><del>{{ before }}</del> <ins>{{ after }}</ins></p></details>
     {% endfor %}
     {% for change, explanation in comparison.changes %}
@@ -87,6 +86,7 @@
         <span class="tag {{ change.kind }}">{{ names[change.kind] }}</span>
         {% if explanation %}<br>{{ explanation }}{% endif %}</summary>
       <p class="clause">{% for s in change.segments %}{% if s.kind == "deleted" %}<del>{{ s.text }}</del>{% elif s.kind == "inserted" %}<ins>{{ s.text }}</ins>{% else %}{{ s.text }}{% endif %} {% endfor %}</p>
+      <p class="muted">{% if change.old %}Eski: Madde {{ change.old.number }}, {{ change.old.page_label }}. {% endif %}{% if change.new %}Yeni: Madde {{ change.new.number }}, {{ change.new.page_label }}.{% endif %}</p>
     </details>
     {% endfor %}
   </div>
@@ -116,7 +116,7 @@
     <details><summary><strong>Madde {{ f.requirement.number }}</strong> {{ f.work }}</summary>
       <p>{{ f.reason }}</p>
       {% if f.quote %}<p>Teklifte: “{{ f.quote }}”</p>{% endif %}
-      <p class="muted clause">Şartname{{ page_of(f.requirement) }}: {{ f.requirement.text }}</p></details>
+      <p class="muted clause">Şartname, {{ f.requirement.page_label }}: {{ f.requirement.text }}</p></details>
     {% endfor %}
     {% endfor %}
   </div>

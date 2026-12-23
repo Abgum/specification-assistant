@@ -217,7 +217,10 @@ def check_uploaded_offer(
     except DocumentError as error:
         return page(request, db, 422, offer_error=str(error))
     requirements = select_requirements(load_clauses(db, document.id))
-    report = check_offer(llm, settings, requirements, offer)
+    try:
+        report = check_offer(llm, settings, requirements, offer)
+    except LLMError as error:
+        return page(request, db, 503, offer_error=str(error))
     return page(request, db, report=report, offer_name=file.filename, offer_document=document)
 
 

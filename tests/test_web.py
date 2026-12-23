@@ -11,7 +11,7 @@ from tender_assistant.config import Settings, get_settings
 from tender_assistant.db import Connection
 from tender_assistant.offers import Verdict, Verdicts
 from tender_assistant.providers.embedding import FakeEmbedding
-from tender_assistant.providers.llm import FakeLLM
+from tender_assistant.providers.llm import FakeLLM, LLMError
 from tender_assistant.web.app import app, embedding_provider, llm_provider
 from tests.helpers import write_blank_pdf
 
@@ -79,6 +79,19 @@ def test_offer(client: TestClient) -> None:
     )
     assert "Eksik (1)" in response.text
     assert "Madde 2.1" in response.text
+
+
+def test_offer_without_a_working_model_is_an_error_not_a_list(client: TestClient) -> None:
+    def fail(schema: type[BaseModel], user: str) -> BaseModel:
+        raise LLMError("Claude API anahtarı yok.")
+
+    app.dependency_overrides[llm_provider] = lambda: FakeLLM(fail)
+    response = client.post(
+        "/offer", data={"scope": "demo"}, files={"file": ("teklif.md", "İş programı sunulur.")}
+    )
+    assert response.status_code == 503
+    assert "Claude API anahtarı yok." in response.text
+    assert "Kontrol edilmeli (" not in response.text
 
 
 def test_scanned_upload_is_explained(
