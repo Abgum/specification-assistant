@@ -110,9 +110,11 @@ def _percent(values: list[bool]) -> str:
 def _review_state(dataset: Dataset) -> str:
     total, reviewed = len(dataset.questions), dataset.reviewed_count
     if reviewed == total:
-        return f"All {total} questions were reviewed by a person."
-    state = f"{reviewed} of {total} reviewed so far" if reviewed else "awaiting human review"
-    return f"The questions are drafts ({state}), so read the numbers as provisional."
+        return f"All {total} questions were checked against the text of the specification."
+    return (
+        f"{reviewed} of {total} questions were checked against the text of the specification. "
+        "The rest are drafts, so read the numbers as provisional."
+    )
 
 
 def render(retrieval: Run | None, full: Run | None, dataset: Dataset) -> str:

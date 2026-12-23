@@ -1,4 +1,4 @@
-"""The draft questions must be right about the documents before a human checks them."""
+"""The questions must be right about the documents: clause, quote and version."""
 
 from collections import Counter
 from datetime import date

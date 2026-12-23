@@ -179,7 +179,13 @@ class TestRun:
 
     def test_report_shows_review_state(self, run: tuple[Run, Dataset]) -> None:
         text = render(*[run[0], run[0]], run[1])
-        assert "drafts (awaiting human review)" in text
+        total = len(run[1].questions)
+        assert f"0 of {total} questions were checked" in text
+        assert "drafts" in text
+        checked = [q.model_copy(update={"reviewed": True}) for q in run[1].questions]
+        done = render(run[0], None, run[1].model_copy(update={"questions": checked}))
+        assert f"All {total} questions were checked" in done
+        assert "drafts" not in done
         assert "| Hybrid (RRF) |" in text
         assert "Correct answer" in text
 
