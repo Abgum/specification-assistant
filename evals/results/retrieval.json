@@ -1,0 +1,2012 @@
+{
+ "started_at": "2026-12-23T06:19:09.757699Z",
+ "embedding_model": "bge-m3",
+ "answer_model": null,
+ "judge_model": null,
+ "question_count": 40,
+ "reviewed_count": 0,
+ "retrieval": [
+  {
+   "question_id": "q01",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "18.1"
+   ],
+   "ranked": [
+    "18.1",
+    "48.1",
+    "7.1",
+    "19.7",
+    "34.4",
+    "6.7",
+    "34.7",
+    "18.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q02",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "32.1"
+   ],
+   "ranked": [
+    "32.1",
+    "24.1",
+    "41.3",
+    "9.8",
+    "33.1",
+    "6.1",
+    "40.9",
+    "47.11"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q03",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "15.4"
+   ],
+   "ranked": [
+    "15.4",
+    "30.4",
+    "25.2",
+    "42.1",
+    "24.1",
+    "42.3",
+    "25.1",
+    "42.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q04",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "20.8"
+   ],
+   "ranked": [
+    "9.7",
+    "20.8",
+    "14.3",
+    "9.4",
+    "19.2",
+    "9.1",
+    "25.1",
+    "9.10"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "question_id": "q05",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "47.7"
+   ],
+   "ranked": [
+    "47.7",
+    "47.10",
+    "40.12",
+    "45.3",
+    "47.19",
+    "47.1",
+    "45.2",
+    "47.3"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q06",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "30.8"
+   ],
+   "ranked": [
+    "7.1",
+    "30.1",
+    "8.1",
+    "30.8",
+    "30.7",
+    "22.7",
+    "30.2",
+    "10.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "question_id": "q07",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "34.7"
+   ],
+   "ranked": [
+    "34.7",
+    "34.2",
+    "34.1",
+    "34.6",
+    "34.8",
+    "34.4",
+    "34.5",
+    "37.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q08",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "26.2"
+   ],
+   "ranked": [
+    "26.2",
+    "26.1",
+    "9.10",
+    "9.3",
+    "9.4",
+    "9.6",
+    "9.1",
+    "25.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q09",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "12.7"
+   ],
+   "ranked": [
+    "12.7",
+    "21.6",
+    "11.2.ç",
+    "21.1",
+    "12.2",
+    "22.3.b",
+    "22.6",
+    "13.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q10",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "16.3"
+   ],
+   "ranked": [
+    "16.3",
+    "16.1",
+    "16.2",
+    "15.6",
+    "41.2",
+    "15.4",
+    "10.1",
+    "14.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q11",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "4.1"
+   ],
+   "ranked": [
+    "17.2",
+    "48.3",
+    "4.1",
+    "39.4.c",
+    "33.1",
+    "19.1",
+    "30.4",
+    "4.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "question_id": "q12",
+   "type": "single",
+   "mode": "hybrid",
+   "expected": [
+    "37.2"
+   ],
+   "ranked": [
+    "37.2",
+    "37.1",
+    "22.6",
+    "22.7",
+    "4.1",
+    "21.2",
+    "22.5",
+    "21.6"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q13",
+   "type": "multi",
+   "mode": "hybrid",
+   "expected": [
+    "9.1",
+    "9.8"
+   ],
+   "ranked": [
+    "9.8",
+    "9.1",
+    "9.5",
+    "42.1",
+    "47.9",
+    "9.6",
+    "46.3",
+    "9.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q14",
+   "type": "multi",
+   "mode": "hybrid",
+   "expected": [
+    "45.1",
+    "45.4"
+   ],
+   "ranked": [
+    "45.2",
+    "45.4",
+    "45.1",
+    "45.3",
+    "40.12",
+    "47.3",
+    "47.1",
+    "47.17"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "question_id": "q15",
+   "type": "multi",
+   "mode": "hybrid",
+   "expected": [
+    "29.2",
+    "29.3"
+   ],
+   "ranked": [
+    "29.3",
+    "29.7",
+    "29.8",
+    "47.9",
+    "29.6",
+    "29.2",
+    "25.4",
+    "20.10"
+   ],
+   "recall_at_5": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q16",
+   "type": "multi",
+   "mode": "hybrid",
+   "expected": [
+    "12.4",
+    "22.6"
+   ],
+   "ranked": [
+    "22.6",
+    "21.6",
+    "22.3.b",
+    "17.7",
+    "12.6",
+    "22.1",
+    "12.4",
+    "22.3.a"
+   ],
+   "recall_at_5": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q17",
+   "type": "multi",
+   "mode": "hybrid",
+   "expected": [
+    "19.6",
+    "19.8"
+   ],
+   "ranked": [
+    "19.9",
+    "19.6",
+    "19.7",
+    "19.8",
+    "34.6",
+    "38.1",
+    "34.3",
+    "13.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "question_id": "q18",
+   "type": "multi",
+   "mode": "hybrid",
+   "expected": [
+    "40.1",
+    "40.6"
+   ],
+   "ranked": [
+    "40.2",
+    "41.5.b",
+    "40.7",
+    "40.1",
+    "41.8",
+    "40.11",
+    "44.6",
+    "40.5"
+   ],
+   "recall_at_5": 0.5,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "question_id": "q19",
+   "type": "multi",
+   "mode": "hybrid",
+   "expected": [
+    "41.5.b",
+    "44.6"
+   ],
+   "ranked": [
+    "44.6",
+    "41.5.b",
+    "41.8",
+    "41.5.a",
+    "41.2",
+    "44.5",
+    "44.3",
+    "42.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q20",
+   "type": "numeric",
+   "mode": "hybrid",
+   "expected": [
+    "20.3"
+   ],
+   "ranked": [
+    "20.3",
+    "41.4",
+    "21.3",
+    "21.1",
+    "4.1",
+    "22.1",
+    "4.1",
+    "12.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q21",
+   "type": "numeric",
+   "mode": "hybrid",
+   "expected": [
+    "21.1"
+   ],
+   "ranked": [
+    "21.1",
+    "39.2",
+    "4.1",
+    "4.1",
+    "21.7",
+    "39.3",
+    "40.2",
+    "22.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q22",
+   "type": "numeric",
+   "mode": "hybrid",
+   "expected": [
+    "42.1"
+   ],
+   "ranked": [
+    "42.1",
+    "42.2",
+    "42.3",
+    "43.4",
+    "43.1",
+    "43.2",
+    "44.4",
+    "45.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q23",
+   "type": "numeric",
+   "mode": "hybrid",
+   "expected": [
+    "9.3"
+   ],
+   "ranked": [
+    "9.3",
+    "9.6",
+    "9.8",
+    "9.2",
+    "9.5",
+    "21.2",
+    "21.3",
+    "21.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q24",
+   "type": "numeric",
+   "mode": "hybrid",
+   "expected": [
+    "41.4"
+   ],
+   "ranked": [
+    "41.4",
+    "41.12",
+    "41.5.a",
+    "23.1",
+    "41.5.b",
+    "24.2",
+    "41.2",
+    "44.6"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q25",
+   "type": "numeric",
+   "mode": "hybrid",
+   "expected": [
+    "21.5"
+   ],
+   "ranked": [
+    "21.5",
+    "20.3",
+    "22.1",
+    "21.3",
+    "21.1",
+    "23.1",
+    "39.1",
+    "41.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q26",
+   "type": "numeric",
+   "mode": "hybrid",
+   "expected": [
+    "15.5"
+   ],
+   "ranked": [
+    "15.5",
+    "23.1",
+    "14.3",
+    "25.1",
+    "48.6",
+    "17.1",
+    "19.3",
+    "22.6"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q27",
+   "type": "numeric",
+   "mode": "hybrid",
+   "expected": [
+    "46.2"
+   ],
+   "ranked": [
+    "46.2",
+    "46.3",
+    "48.1",
+    "47.3",
+    "34.8",
+    "6.7",
+    "22.7",
+    "46.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q28",
+   "type": "numeric",
+   "mode": "hybrid",
+   "expected": [
+    "25.5"
+   ],
+   "ranked": [
+    "25.5",
+    "43.4",
+    "44.6",
+    "9.5",
+    "17.1",
+    "19.7",
+    "40.12",
+    "29.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q29",
+   "type": "version",
+   "mode": "hybrid",
+   "expected": [
+    "39.4.a"
+   ],
+   "ranked": [
+    "39.4.ç",
+    "39.4.a",
+    "7.1",
+    "47.18",
+    "41.3",
+    "25.3",
+    "48.6",
+    "34.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "question_id": "q30",
+   "type": "version",
+   "mode": "hybrid",
+   "expected": [
+    "39.4.a"
+   ],
+   "ranked": [
+    "39.4.ç",
+    "47.18",
+    "7.1",
+    "39.4.a",
+    "41.3",
+    "25.3",
+    "48.6",
+    "44.7"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "question_id": "q31",
+   "type": "version",
+   "mode": "hybrid",
+   "expected": [
+    "11.1"
+   ],
+   "ranked": [
+    "11.1",
+    "11.2.d",
+    "12.4",
+    "11.2.c",
+    "11.2.f",
+    "11.2.a",
+    "12.1",
+    "11.2.ç"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q32",
+   "type": "version",
+   "mode": "hybrid",
+   "expected": [
+    "11.3"
+   ],
+   "ranked": [
+    "11.3",
+    "11.7",
+    "11.4.d",
+    "11.4.a",
+    "11.4.g",
+    "11.1",
+    "11.4.b",
+    "11.4.c"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q33",
+   "type": "version",
+   "mode": "hybrid",
+   "expected": [
+    "2.3"
+   ],
+   "ranked": [
+    "2.3",
+    "2.1",
+    "4.1",
+    "4.1",
+    "4.1",
+    "4.1",
+    "2.2",
+    "4.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q01",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "18.1"
+   ],
+   "ranked": [
+    "6.7",
+    "18.2",
+    "18.1",
+    "23.1",
+    "15.5",
+    "38.1",
+    "7.1",
+    "48.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "question_id": "q02",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "32.1"
+   ],
+   "ranked": [
+    "32.1",
+    "33.1",
+    "6.1",
+    "24.1",
+    "6.3",
+    "7.2",
+    "6.4",
+    "6.5"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q03",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "15.4"
+   ],
+   "ranked": [
+    "30.4",
+    "15.4",
+    "42.1",
+    "42.3",
+    "42.2",
+    "44.3",
+    "25.2",
+    "45.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "question_id": "q04",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "20.8"
+   ],
+   "ranked": [
+    "9.7",
+    "25.1",
+    "20.8",
+    "9.10",
+    "14.3",
+    "34.2",
+    "34.8",
+    "35.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "question_id": "q05",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "47.7"
+   ],
+   "ranked": [
+    "47.7",
+    "47.10",
+    "45.3",
+    "40.12",
+    "45.2",
+    "49.1",
+    "45.1",
+    "47.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q06",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "30.8"
+   ],
+   "ranked": [
+    "30.8",
+    "10.2",
+    "6.4",
+    "7.1",
+    "30.7",
+    "30.4",
+    "8.1",
+    "8.3"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q07",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "34.7"
+   ],
+   "ranked": [
+    "34.7",
+    "34.1",
+    "34.8",
+    "21.3",
+    "34.2",
+    "21.6",
+    "17.5",
+    "34.6"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q08",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "26.2"
+   ],
+   "ranked": [
+    "26.2",
+    "9.6",
+    "26.1",
+    "9.10",
+    "9.4",
+    "9.3",
+    "9.1",
+    "9.7"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q09",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "12.7"
+   ],
+   "ranked": [
+    "12.7",
+    "21.6",
+    "12.2",
+    "2.2",
+    "21.1",
+    "22.3.b",
+    "22.5",
+    "23.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q10",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "16.3"
+   ],
+   "ranked": [
+    "16.3",
+    "16.1",
+    "10.1",
+    "15.6",
+    "24.1",
+    "16.2",
+    "15.3",
+    "15.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q11",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "4.1"
+   ],
+   "ranked": [
+    "4.1",
+    "17.2",
+    "48.3",
+    "33.1",
+    "39.4.c",
+    "25.3",
+    "50.2",
+    "30.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q12",
+   "type": "single",
+   "mode": "vector",
+   "expected": [
+    "37.2"
+   ],
+   "ranked": [
+    "34.7",
+    "37.2",
+    "37.1",
+    "22.6",
+    "27.1.e",
+    "6.7",
+    "22.3.b",
+    "23.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "question_id": "q13",
+   "type": "multi",
+   "mode": "vector",
+   "expected": [
+    "9.1",
+    "9.8"
+   ],
+   "ranked": [
+    "9.8",
+    "9.1",
+    "47.5",
+    "9.5",
+    "46.3",
+    "47.9",
+    "42.1",
+    "47.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q14",
+   "type": "multi",
+   "mode": "vector",
+   "expected": [
+    "45.1",
+    "45.4"
+   ],
+   "ranked": [
+    "45.4",
+    "45.2",
+    "45.3",
+    "45.1",
+    "44.4",
+    "47.3",
+    "47.14",
+    "40.12"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q15",
+   "type": "multi",
+   "mode": "vector",
+   "expected": [
+    "29.2",
+    "29.3"
+   ],
+   "ranked": [
+    "29.3",
+    "47.9",
+    "29.8",
+    "29.7",
+    "19.7",
+    "12.6",
+    "25.4",
+    "20.10"
+   ],
+   "recall_at_5": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q16",
+   "type": "multi",
+   "mode": "vector",
+   "expected": [
+    "12.4",
+    "22.6"
+   ],
+   "ranked": [
+    "22.6",
+    "21.6",
+    "12.4",
+    "12.6",
+    "22.5",
+    "22.1",
+    "17.7",
+    "23.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q17",
+   "type": "multi",
+   "mode": "vector",
+   "expected": [
+    "19.6",
+    "19.8"
+   ],
+   "ranked": [
+    "19.6",
+    "19.9",
+    "19.7",
+    "19.8",
+    "34.6",
+    "34.3",
+    "41.3",
+    "34.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q18",
+   "type": "multi",
+   "mode": "vector",
+   "expected": [
+    "40.1",
+    "40.6"
+   ],
+   "ranked": [
+    "40.6",
+    "40.1",
+    "40.8",
+    "40.9",
+    "40.7",
+    "40.4",
+    "41.5.a",
+    "40.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q19",
+   "type": "multi",
+   "mode": "vector",
+   "expected": [
+    "41.5.b",
+    "44.6"
+   ],
+   "ranked": [
+    "44.6",
+    "41.5.b",
+    "41.12",
+    "41.5.a",
+    "41.2",
+    "41.4",
+    "44.5",
+    "41.8"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q20",
+   "type": "numeric",
+   "mode": "vector",
+   "expected": [
+    "20.3"
+   ],
+   "ranked": [
+    "20.3",
+    "21.3",
+    "21.5",
+    "21.2",
+    "21.1",
+    "9.3",
+    "41.4",
+    "4.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q21",
+   "type": "numeric",
+   "mode": "vector",
+   "expected": [
+    "21.1"
+   ],
+   "ranked": [
+    "21.1",
+    "39.2",
+    "4.1",
+    "21.3",
+    "21.7",
+    "21.5",
+    "4.1",
+    "21.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q22",
+   "type": "numeric",
+   "mode": "vector",
+   "expected": [
+    "42.1"
+   ],
+   "ranked": [
+    "42.1",
+    "42.2",
+    "45.4",
+    "25.5",
+    "42.3",
+    "43.1",
+    "44.4",
+    "43.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q23",
+   "type": "numeric",
+   "mode": "vector",
+   "expected": [
+    "9.3"
+   ],
+   "ranked": [
+    "9.3",
+    "9.1",
+    "9.5",
+    "26.1",
+    "9.2",
+    "9.6",
+    "26.2",
+    "9.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q24",
+   "type": "numeric",
+   "mode": "vector",
+   "expected": [
+    "41.4"
+   ],
+   "ranked": [
+    "41.4",
+    "41.5.b",
+    "41.5.a",
+    "41.12",
+    "44.6",
+    "41.2",
+    "41.5.c",
+    "44.5"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q25",
+   "type": "numeric",
+   "mode": "vector",
+   "expected": [
+    "21.5"
+   ],
+   "ranked": [
+    "21.5",
+    "20.3",
+    "21.3",
+    "21.6",
+    "21.2",
+    "21.1",
+    "34.8",
+    "23.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q26",
+   "type": "numeric",
+   "mode": "vector",
+   "expected": [
+    "15.5"
+   ],
+   "ranked": [
+    "15.5",
+    "25.4",
+    "25.5",
+    "17.1",
+    "19.7",
+    "12.6",
+    "20.10",
+    "14.3"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q27",
+   "type": "numeric",
+   "mode": "vector",
+   "expected": [
+    "46.2"
+   ],
+   "ranked": [
+    "46.2",
+    "46.3",
+    "6.7",
+    "46.1",
+    "49.1",
+    "23.1",
+    "34.1",
+    "20.10"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q28",
+   "type": "numeric",
+   "mode": "vector",
+   "expected": [
+    "25.5"
+   ],
+   "ranked": [
+    "25.5",
+    "44.6",
+    "43.4",
+    "25.1",
+    "9.5",
+    "25.2",
+    "9.1",
+    "29.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q29",
+   "type": "version",
+   "mode": "vector",
+   "expected": [
+    "39.4.a"
+   ],
+   "ranked": [
+    "39.4.ç",
+    "34.2",
+    "7.2",
+    "7.1",
+    "51.2",
+    "25.1",
+    "39.4.a",
+    "47.18"
+   ],
+   "recall_at_5": 0.0,
+   "reciprocal_rank": 0.14285714285714285
+  },
+  {
+   "question_id": "q30",
+   "type": "version",
+   "mode": "vector",
+   "expected": [
+    "39.4.a"
+   ],
+   "ranked": [
+    "39.4.ç",
+    "34.2",
+    "7.2",
+    "7.1",
+    "51.2",
+    "25.1",
+    "47.18",
+    "39.4.a"
+   ],
+   "recall_at_5": 0.0,
+   "reciprocal_rank": 0.125
+  },
+  {
+   "question_id": "q31",
+   "type": "version",
+   "mode": "vector",
+   "expected": [
+    "11.1"
+   ],
+   "ranked": [
+    "11.1",
+    "11.2.d",
+    "17.1",
+    "11.2.e",
+    "12.4",
+    "12.6",
+    "11.2.a",
+    "11.2.c"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q32",
+   "type": "version",
+   "mode": "vector",
+   "expected": [
+    "11.3"
+   ],
+   "ranked": [
+    "11.3",
+    "11.4.d",
+    "11.7",
+    "11.4.b",
+    "11.4.c",
+    "17.1",
+    "11.4.a",
+    "11.4.g"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q33",
+   "type": "version",
+   "mode": "vector",
+   "expected": [
+    "2.3"
+   ],
+   "ranked": [
+    "2.3",
+    "2.2",
+    "2.1",
+    "4.1",
+    "4.1",
+    "4.1",
+    "4.1",
+    "4.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q01",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "18.1"
+   ],
+   "ranked": [
+    "34.7",
+    "48.1",
+    "18.1",
+    "15.3",
+    "30.7",
+    "4.1",
+    "37.1",
+    "30.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "question_id": "q02",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "32.1"
+   ],
+   "ranked": [
+    "32.1",
+    "9.8",
+    "40.9",
+    "47.11",
+    "41.3",
+    "24.1",
+    "27.1",
+    "28.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q03",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "15.4"
+   ],
+   "ranked": [
+    "15.4",
+    "30.4",
+    "25.2",
+    "24.1",
+    "25.1",
+    "41.5.b",
+    "30.1",
+    "33.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q04",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "20.8"
+   ],
+   "ranked": [
+    "20.8",
+    "9.4",
+    "9.7",
+    "14.3",
+    "41.9",
+    "25.2",
+    "17.6",
+    "19.9"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q05",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "47.7"
+   ],
+   "ranked": [
+    "47.7",
+    "47.19",
+    "40.12",
+    "47.10",
+    "45.3",
+    "47.1",
+    "47.3",
+    "47.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q06",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "30.8"
+   ],
+   "ranked": [
+    "30.1",
+    "7.1",
+    "48.1",
+    "47.12",
+    "8.1",
+    "11.2.d",
+    "10.1",
+    "20.5"
+   ],
+   "recall_at_5": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "question_id": "q07",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "34.7"
+   ],
+   "ranked": [
+    "34.2",
+    "34.4",
+    "34.7",
+    "34.6",
+    "34.5",
+    "37.1",
+    "34.3",
+    "19.5"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "question_id": "q08",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "26.2"
+   ],
+   "ranked": [
+    "26.2",
+    "26.1",
+    "9.3",
+    "9.10",
+    "9.4",
+    "8.3",
+    "12.3",
+    "25.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q09",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "12.7"
+   ],
+   "ranked": [
+    "12.7",
+    "21.6",
+    "11.1",
+    "11.2.ç",
+    "11.2.d",
+    "22.6",
+    "12.5",
+    "34.8"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q10",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "16.3"
+   ],
+   "ranked": [
+    "16.3",
+    "41.2",
+    "14.4",
+    "27.1.c",
+    "16.1",
+    "16.2",
+    "28.1",
+    "14.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q11",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "4.1"
+   ],
+   "ranked": [
+    "17.2",
+    "48.3",
+    "48.2",
+    "39.4.c",
+    "4.1",
+    "19.1",
+    "30.4",
+    "4.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "question_id": "q12",
+   "type": "single",
+   "mode": "keyword",
+   "expected": [
+    "37.2"
+   ],
+   "ranked": [
+    "37.2",
+    "22.8",
+    "4.1",
+    "48.3",
+    "22.4",
+    "37.1",
+    "48.4",
+    "11.3"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q13",
+   "type": "multi",
+   "mode": "keyword",
+   "expected": [
+    "9.1",
+    "9.8"
+   ],
+   "ranked": [
+    "9.8",
+    "17.3",
+    "9.1",
+    "11.2.d",
+    "29.1",
+    "22.6",
+    "47.11",
+    "6.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q14",
+   "type": "multi",
+   "mode": "keyword",
+   "expected": [
+    "45.1",
+    "45.4"
+   ],
+   "ranked": [
+    "45.2",
+    "45.4",
+    "47.9",
+    "47.17",
+    "40.12",
+    "45.1",
+    "47.1",
+    "47.15"
+   ],
+   "recall_at_5": 0.5,
+   "reciprocal_rank": 0.5
+  },
+  {
+   "question_id": "q15",
+   "type": "multi",
+   "mode": "keyword",
+   "expected": [
+    "29.2",
+    "29.3"
+   ],
+   "ranked": [
+    "29.7",
+    "40.11",
+    "29.8",
+    "29.3",
+    "47.9",
+    "29.4",
+    "41.8",
+    "41.5.b"
+   ],
+   "recall_at_5": 0.5,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "question_id": "q16",
+   "type": "multi",
+   "mode": "keyword",
+   "expected": [
+    "12.4",
+    "22.6"
+   ],
+   "ranked": [
+    "22.6",
+    "21.6",
+    "22.3.b",
+    "22.3.a",
+    "11.2.c",
+    "22.8",
+    "17.7",
+    "22.7"
+   ],
+   "recall_at_5": 0.5,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q17",
+   "type": "multi",
+   "mode": "keyword",
+   "expected": [
+    "19.6",
+    "19.8"
+   ],
+   "ranked": [
+    "19.9",
+    "19.7",
+    "19.8",
+    "19.6",
+    "38.1",
+    "41.12",
+    "34.6",
+    "9.7"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "question_id": "q18",
+   "type": "multi",
+   "mode": "keyword",
+   "expected": [
+    "40.1",
+    "40.6"
+   ],
+   "ranked": [
+    "39.4.e",
+    "40.2",
+    "44.3",
+    "41.5.b",
+    "47.3",
+    "39.4.ğ",
+    "40.11",
+    "47.17"
+   ],
+   "recall_at_5": 0.0,
+   "reciprocal_rank": 0.0
+  },
+  {
+   "question_id": "q19",
+   "type": "multi",
+   "mode": "keyword",
+   "expected": [
+    "41.5.b",
+    "44.6"
+   ],
+   "ranked": [
+    "44.6",
+    "42.2",
+    "44.3",
+    "41.8",
+    "41.5.b",
+    "24.2",
+    "44.5",
+    "41.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q20",
+   "type": "numeric",
+   "mode": "keyword",
+   "expected": [
+    "20.3"
+   ],
+   "ranked": [
+    "20.3",
+    "41.4",
+    "12.4",
+    "48.4",
+    "47.17",
+    "23.1",
+    "39.4.c",
+    "41.12"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q21",
+   "type": "numeric",
+   "mode": "keyword",
+   "expected": [
+    "21.1"
+   ],
+   "ranked": [
+    "4.1",
+    "39.2",
+    "21.1",
+    "39.3",
+    "40.2",
+    "22.1",
+    "21.7",
+    "4.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.3333333333333333
+  },
+  {
+   "question_id": "q22",
+   "type": "numeric",
+   "mode": "keyword",
+   "expected": [
+    "42.1"
+   ],
+   "ranked": [
+    "42.1",
+    "42.3",
+    "43.2",
+    "43.4",
+    "42.2",
+    "43.1",
+    "43.3",
+    "47.15"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q23",
+   "type": "numeric",
+   "mode": "keyword",
+   "expected": [
+    "9.3"
+   ],
+   "ranked": [
+    "9.3",
+    "41.4",
+    "22.4",
+    "37.2",
+    "21.2",
+    "9.8",
+    "23.1",
+    "21.3"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q24",
+   "type": "numeric",
+   "mode": "keyword",
+   "expected": [
+    "41.4"
+   ],
+   "ranked": [
+    "41.4",
+    "23.1",
+    "24.2",
+    "47.17",
+    "41.12",
+    "24.1",
+    "15.4",
+    "41.8"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q25",
+   "type": "numeric",
+   "mode": "keyword",
+   "expected": [
+    "21.5"
+   ],
+   "ranked": [
+    "21.5",
+    "47.17",
+    "31.1",
+    "22.1",
+    "20.3",
+    "33.1",
+    "39.2",
+    "12.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q26",
+   "type": "numeric",
+   "mode": "keyword",
+   "expected": [
+    "15.5"
+   ],
+   "ranked": [
+    "23.1",
+    "8.2",
+    "4.1",
+    "15.5",
+    "25.1",
+    "47.4",
+    "14.3",
+    "39.4.f"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.25
+  },
+  {
+   "question_id": "q27",
+   "type": "numeric",
+   "mode": "keyword",
+   "expected": [
+    "46.2"
+   ],
+   "ranked": [
+    "46.2",
+    "48.1",
+    "46.3",
+    "22.7",
+    "47.12",
+    "11.2.d",
+    "15.3",
+    "48.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q28",
+   "type": "numeric",
+   "mode": "keyword",
+   "expected": [
+    "25.5"
+   ],
+   "ranked": [
+    "25.5",
+    "43.4",
+    "47.2",
+    "44.6",
+    "17.1",
+    "47.14",
+    "41.5.b",
+    "41.2"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q29",
+   "type": "version",
+   "mode": "keyword",
+   "expected": [
+    "39.4.a"
+   ],
+   "ranked": [
+    "39.4.a",
+    "44.7",
+    "20.9",
+    "47.18",
+    "41.12",
+    "39.4.ç",
+    "11.2.c",
+    "7.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q30",
+   "type": "version",
+   "mode": "keyword",
+   "expected": [
+    "39.4.a"
+   ],
+   "ranked": [
+    "44.7",
+    "20.9",
+    "47.18",
+    "41.12",
+    "39.4.a",
+    "39.4.ç",
+    "11.4.c",
+    "7.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 0.2
+  },
+  {
+   "question_id": "q31",
+   "type": "version",
+   "mode": "keyword",
+   "expected": [
+    "11.1"
+   ],
+   "ranked": [
+    "11.1",
+    "12.1",
+    "11.2.f",
+    "11.2.c",
+    "11.2.d",
+    "12.4",
+    "12.7",
+    "11.4"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q32",
+   "type": "version",
+   "mode": "keyword",
+   "expected": [
+    "11.3"
+   ],
+   "ranked": [
+    "11.3",
+    "11.7",
+    "6.5",
+    "11.1",
+    "11.4.a",
+    "11.4.g",
+    "11.4.d",
+    "12.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  },
+  {
+   "question_id": "q33",
+   "type": "version",
+   "mode": "keyword",
+   "expected": [
+    "2.3"
+   ],
+   "ranked": [
+    "2.3",
+    "2.1",
+    "4.1",
+    "4.1",
+    "4.1",
+    "4.1",
+    "4.1",
+    "4.1"
+   ],
+   "recall_at_5": 1.0,
+   "reciprocal_rank": 1.0
+  }
+ ],
+ "answers": []
+}

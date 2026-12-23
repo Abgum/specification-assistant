@@ -78,12 +78,9 @@ class TestDatabase:
         chunks = search(two_versions, embedder, settings, "Madde 3 iş programı sigorta")
         assert (chunks[0].number, chunks[0].direct) == ("3.1", True)
 
-    @pytest.mark.parametrize("word", ["sigorta", "sigortası", "SİGORTALAR", "sigortanın"])
-    def test_keyword_search_joins_inflected_forms(
-        self, two_versions: Connection, word: str
-    ) -> None:
+    def test_keyword_search_uses_turkish_lower_case(self, two_versions: Connection) -> None:
         document = find_document(two_versions, "demo")
-        assert keyword_search(two_versions, word, document.id, 5)
+        assert keyword_search(two_versions, "SİGORTASI", document.id, 5)
 
     def test_question_of_stop_words_finds_nothing(self, two_versions: Connection) -> None:
         document = find_document(two_versions, "demo")

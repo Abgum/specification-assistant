@@ -14,7 +14,6 @@ from tender_assistant.providers.embedding import EmbeddingProvider
 from tender_assistant.text import tr_lower
 
 MAX_DIRECT_CHUNKS = 25
-KEYWORD_PREFIX_LENGTH = 5
 
 
 class DocumentNotFoundError(Exception):
@@ -149,26 +148,18 @@ def keyword_search(
 
     The stems of the question are joined with OR. PostgreSQL's own helpers join
     them with AND, and a full question almost never matches a clause that way.
-
-    The Turkish stemmer is inconsistent: "sigorta" -> sigor, "sigortası" -> sigortas,
-    "sigortalar" -> sigorta. So a stem is cut to its first letters and matched as a
-    prefix, which brings the inflected forms back together.
     Rank normalisation 1 divides by the logarithm of the length, so long clauses
     do not win only because they contain more words.
     """
     rows = many(
         connection,
         """WITH question AS (
-               SELECT string_agg(
-                          CASE WHEN length(lexeme) < 3 THEN quote_literal(lexeme)
-                               ELSE quote_literal(left(lexeme, %s)) || ':*' END,
-                          ' | ')::tsquery AS query
+               SELECT string_agg(quote_literal(lexeme), ' | ')::tsquery AS query
                FROM unnest(to_tsvector('turkish', %s))
            )
            SELECT id, ts_rank(tsv, query, 1) AS score FROM chunks, question
            WHERE document_id = %s AND tsv @@ query
            ORDER BY score DESC, id LIMIT %s""",
-        KEYWORD_PREFIX_LENGTH,
         tr_lower(question),
         document_id,
         limit,

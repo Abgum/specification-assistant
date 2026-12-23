@@ -37,3 +37,26 @@ Claude can return `stop_reason: "refusal"`, and the API can retry on another mod
 ## 8. Traces and eval read the same data
 The eval classifies failures from the trace row that the application writes, so
 the eval measures the real pipeline and not a copy of it.
+
+## 9. Tried and dropped: prefix matching in keyword search
+PostgreSQL's Turkish stemmer is inconsistent (`sigorta` -> `sigor`, `sigortası` ->
+`sigortas`, `sigortalar` -> `sigorta`), so inflected forms miss each other. Cutting
+stems to five letters and matching them as prefixes looked like the obvious fix.
+Measured on the 33 answerable questions (2026-12-23):
+
+| | keyword recall@5 | keyword MRR | hybrid recall@5 | hybrid MRR |
+|---|---|---|---|---|
+| plain stems | 0.89 | 0.75 | 0.95 | 0.85 |
+| 5-letter prefixes | 0.85 | 0.75 | 0.95 | 0.86 |
+
+No gain where it matters, so the simpler version stayed. One question is worth 0.03
+here; differences this small are noise.
+
+## 10. Judge only after the rule check
+Rules (`must_include`) are free, repeatable and catch wrong numbers. The LLM judge
+sees only answers that pass. *Given up:* an unusual but correct wording can fail a
+rule; such cases are visible in the saved results.
+
+## 11. The paid eval is a separate command
+`tender eval full` builds the real prompts, prints the estimated cost and waits for a
+"yes". CI never calls it.
