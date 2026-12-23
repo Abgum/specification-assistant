@@ -8,9 +8,13 @@ from pathlib import Path
 
 from tender_assistant.config import get_settings
 from tender_assistant.db import connect
+from tender_assistant.evals import report, runner
+from tender_assistant.evals.dataset import load_dataset
 from tender_assistant.ingest import ingest
 from tender_assistant.parsing.errors import DocumentError
 from tender_assistant.providers.embedding import EmbeddingError, build_embedding_provider
+from tender_assistant.providers.llm import build_llm_provider
+from tender_assistant.retrieval import DocumentNotFoundError
 
 SPEC_TITLES = {"yigs": "Yapım İşleri Genel Şartnamesi"}
 _FILENAME = re.compile(r"(?P<key>[a-z0-9-]+?)-(?P<date>\d{4}-\d{2}-\d{2})\.(?:pdf|docx)")
@@ -21,11 +25,23 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     ingest_parser = commands.add_parser("ingest", help="index the documents of a folder")
     ingest_parser.add_argument("folder", type=Path, nargs="?", default=Path("data/raw"))
+    eval_parser = commands.add_parser("eval", help="measure the system")
+    eval_commands = eval_parser.add_subparsers(dest="eval_command", required=True)
+    eval_commands.add_parser("retrieval", help="recall and MRR; free")
+    full_parser = eval_commands.add_parser("full", help="answers and judge; PAID")
+    full_parser.add_argument("--yes", action="store_true", help="skip the cost confirmation")
+    eval_commands.add_parser("report", help="write saved results into README.md")
     arguments = parser.parse_args()
     try:
         if arguments.command == "ingest":
             ingest_folder(arguments.folder)
-    except (DocumentError, EmbeddingError) as error:
+        elif arguments.eval_command == "retrieval":
+            eval_retrieval()
+        elif arguments.eval_command == "full":
+            eval_full(confirmed=arguments.yes)
+        else:
+            eval_report()
+    except (DocumentError, DocumentNotFoundError, EmbeddingError) as error:
         sys.exit(f"Hata: {error}")
 
 
@@ -55,3 +71,46 @@ def ingest_folder(folder: Path) -> None:
                 else "zaten kayıtlı, yeniden işlenmedi"
             )
             print(f"{path.name}: {state}")
+
+
+def eval_retrieval() -> None:
+    settings, dataset = get_settings(), load_dataset()
+    embedder = runner.prepare(build_embedding_provider(settings), dataset)
+    with connect(settings.database_url) as connection:
+        run = runner.run_retrieval(connection, embedder, settings, dataset)
+    print(f"Kaydedildi: {report.save_run(run, 'retrieval')}")
+    eval_report()
+
+
+def eval_full(*, confirmed: bool) -> None:
+    """Show the estimated cost first; nothing is spent before a yes."""
+    settings, dataset = get_settings(), load_dataset()
+    llm = build_llm_provider(settings)
+    embedder = runner.prepare(build_embedding_provider(settings), dataset)
+    with connect(settings.database_url) as connection:
+        estimate = runner.estimate_cost(connection, embedder, llm, settings, dataset)
+    price = "bilinmiyor (config.toml içinde fiyat yok)"
+    if estimate.usd is not None:
+        price = f"yaklaşık ${estimate.usd:.2f}"
+    print(
+        f"{estimate.answer_calls} cevap ({settings.llm.answer_model}) ve en çok "
+        f"{estimate.judge_calls} judge çağrısı ({settings.llm.judge_model})\n"
+        f"Girdi ~{estimate.input_tokens:,} token "
+        f"({'API ile sayıldı' if estimate.counted_by_api else 'karakter sayısından tahmin'}), "
+        f"çıktı ~{estimate.output_tokens:,} token (varsayım)\n"
+        f"Tahmini maliyet: {price}"
+    )
+    if not confirmed and input("Devam edilsin mi? (evet/hayır) ").strip().lower() != "evet":
+        sys.exit("Çalıştırılmadı.")
+    run = runner.run_full(embedder, llm, settings, dataset)
+    report.save_run(run, "full")
+    report.save_run(run, "retrieval")
+    count = report.write_scoring_sheet(run, dataset)
+    print(f"{count} cevap puanlamanız için {report.HUMAN_SCORES} dosyasına yazıldı.")
+    eval_report()
+
+
+def eval_report() -> None:
+    markdown = report.render(report.load_run("retrieval"), report.load_run("full"), load_dataset())
+    report.update_readme(markdown)
+    print(markdown)
