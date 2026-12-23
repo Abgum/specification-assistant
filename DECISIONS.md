@@ -60,3 +60,34 @@ rule; such cases are visible in the saved results.
 ## 11. The paid eval is a separate command
 `tender eval full` builds the real prompts, prints the estimated cost and waits for a
 "yes". CI never calls it.
+
+## 12. Clauses of two versions are paired by wording, not by number
+In the 2026 text two paragraphs of article 11 were deleted and the rest moved up. A
+comparison by number would report every one of them as rewritten. Clauses are paired by
+shared words (Dice similarity, best match first). The same number only lowers the
+threshold, so a rewritten clause still counts as "changed". *Given up:* a clause that is
+moved and rewritten at once is reported as removed plus added.
+
+## 13. "Missing" in an offer needs two signals
+The model says a duty is missing **and** names words to look for; code then checks that
+none of them occur in the offer. "Covered" needs a literal quote that is really in the
+offer. Everything else goes to a separate "to be checked" list. *Given up:* a shorter list
+for the reader. A wrong "missing" is worse than one more item to look at.
+
+## 14. Duties are selected with a plain pattern
+A sentence counts when the contractor is the subject and it ends in a duty form
+(`zorundadır`, `yükümlüdür`, ...). This yields 61 requirements in the current version and
+the same list every time. *Given up:* duties worded differently are not checked. This
+recall is not measured yet.
+
+## 15. Vectors are reused between versions
+Most clauses do not change between versions. A chunk with identical text and the same
+embedding model takes the stored vector. On a CPU, embedding is the slowest step.
+
+## 16. Server-rendered page, no JavaScript framework
+Three forms and three results do not need client state. Jinja escapes model and document
+text by default, which also closes the HTML injection path. *Given up:* streaming answers.
+
+## 17. Paid actions are visible
+Explanations of differences are generated only on a button press and stored afterwards.
+Buttons that always spend money for a whole document say so.
