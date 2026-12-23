@@ -14,8 +14,8 @@ src/tender_assistant/
   config.py               settings (config.toml + environment)
   domain.py               Clause, Chunk, RetrievedChunk: plain data, no I/O
   parsing/
-    lines.py              PDF / DOCX -> lines with a page number
-    clauses.py            lines -> clauses (Madde / fıkra / bent)
+    paragraphs.py         PDF / DOCX -> paragraphs with a page number
+    clauses.py            paragraphs -> clauses (Madde / fıkra / bent)
     chunks.py             clauses -> chunks used for search
   text.py                 Turkish lower-casing, annotation removal
   providers/
@@ -23,7 +23,9 @@ src/tender_assistant/
     llm.py                LLMProvider: Claude, fake
   schema.sql, db.py       tables and connection
   ingest.py               file -> hash check -> parse -> embed -> store
+  clause_refs.py          "madde 12/4" in a question -> 12.4
   retrieval.py            clause lookup, vector, keyword, RRF
+  prompting.py            document text as escaped JSON data
   answering.py            prompt, structured output, source verification
   tracing.py              one row per question
   compare.py              clause matching and diff; model explains the diff
@@ -44,7 +46,7 @@ title and the clause's opening sentence.
 
 ```
 file -> sha256 -> already stored? stop
-     -> lines (text, page) -> clauses -> chunks -> embeddings -> one transaction
+     -> paragraphs (text, page) -> clauses -> chunks -> embeddings -> one transaction
 ```
 
 A PDF without a text layer raises `ScannedPdfError`. OCR is out of scope.
@@ -62,6 +64,16 @@ question
 ```
 
 Search covers the newest version of a specification unless a version is chosen.
+
+## Flow: comparison and offer check
+
+```
+two versions -> pair clauses by wording -> word diff -> model explains one diff -> cached
+                (code)                     (code)       (numbers it adds are rejected)
+
+specification -> duty sentences (code) -> model verdict per duty -> code verifies quote / absence
+              -> missing | to be checked | covered | not applicable, each with its clause
+```
 
 ## Database
 
