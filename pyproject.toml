@@ -1,0 +1,63 @@
+[project]
+name = "tender-assistant"
+version = "0.1.0"
+description = "Clause-aware RAG over Turkish public tender specifications"
+readme = "README.md"
+authors = [
+    { name = "Abdurrahim Gider", email = "gider20@itu.edu.tr" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=2.25.0",
+    "fastapi>=0.168.4",
+    "httpx>=0.29.0",
+    "jinja2>=3.1.6",
+    "pdfplumber>=0.11.11",
+    "pgvector>=0.5.1",
+    "psycopg[binary,pool]>=3.3.10",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.4",
+    "python-docx>=1.2.0",
+    "python-multipart>=0.0.37",
+    "pyyaml>=6.0.5",
+    "uvicorn>=0.58.0",
+]
+
+[project.scripts]
+tender = "tender_assistant.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11.3,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+    "types-pyyaml>=6.0.12.20261220",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "db: needs PostgreSQL + pgvector (TEST_DATABASE_URL)",
+    "live: calls the paid Claude API; runs only with RUN_LIVE_TESTS=1",
+]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# Turkish text legitimately contains characters ruff considers ambiguous.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.mypy]
+strict = true
+packages = ["tender_assistant"]
+
+[[tool.mypy.overrides]]
+module = ["pgvector.*", "pdfplumber.*"]
+ignore_missing_imports = true
