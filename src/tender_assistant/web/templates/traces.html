@@ -1,19 +1,20 @@
 {% extends "base.html" %}
 {% block title %}İzleme kayıtları{% endblock %}
 {% block content %}
-<section>
-  <h2>Son sorular</h2>
-  {% if not traces %}<p class="muted">Henüz soru sorulmadı.</p>{% else %}
-  <div class="scroll"><table>
-    <tr><th>Soru</th><th>Sonuç</th><th>Arama</th><th class="num">Token</th><th class="num">Maliyet</th><th class="num">Süre</th></tr>
-    {% for t in traces %}
-    <tr><td><a href="/traces/{{ t.id }}">{{ t.question }}</a></td>
-      <td><span class="tag {{ t.outcome }}">{{ {"answered": "cevaplandı", "not_found": "bulunamadı", "rejected": "reddedildi", "error": "hata"}[t.outcome] }}</span></td>
-      <td>{{ t.search_mode }}</td>
-      <td class="num">{{ t.input_tokens + t.output_tokens }}</td>
-      <td class="num">{{ "$%.4f" | format(t.cost_usd) if t.cost_usd is not none else "?" }}</td>
-      <td class="num">{{ "%.1f" | format(t.duration_ms / 1000) }} sn</td></tr>
-    {% endfor %}
-  </table></div>{% endif %}
-</section>
+<div>
+  <h1>İzleme kayıtları</h1>
+  <p class="lead">Her soru için hangi maddelerin bulunduğu, sonucun ne olduğu ve kaça mal olduğu.</p>
+</div>
+{% if not traces %}<p class="notice">Henüz soru sorulmadı. <a href="/">İlk soruyu sorun.</a></p>{% else %}
+<div class="scroll"><table>
+  <thead><tr><th>Soru</th><th>Sonuç</th><th>Sürüm</th><th class="num">Süre</th><th class="num">Maliyet</th></tr></thead>
+  <tbody>{% for t in traces %}
+  <tr><td><a href="/traces/{{ t.id }}">{{ t.question }}</a></td>
+    <td><span class="tag {{ t.outcome }}">{{ ui.outcome_names[t.outcome] }}</span></td>
+    <td>{{ t.version_date | tr_date }}</td>
+    <td class="num">{{ ui.seconds(t.duration_ms) }}</td>
+    <td class="num">{{ ui.money(t.cost_usd) }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% endif %}
 {% endblock %}

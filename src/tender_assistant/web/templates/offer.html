@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Teklif kontrolü{% endblock %}
+{% block content %}
+<div>
+  <h1>Teklifi kontrol edin</h1>
+  <p class="lead">Şartnamenin yükleniciden istediği işler teklifte aranır. Bu bir ön incelemedir, son kararı siz verirsiniz.</p>
+</div>
+{% if not documents %}{{ ui.no_documents() }}{% else %}
+<form class="panel group" method="post" action="/offer" enctype="multipart/form-data">
+  <div class="drop">
+    <strong data-empty="Teklif dosyasını seçin ya da buraya bırakın">Teklif dosyasını seçin ya da buraya bırakın</strong>
+    <span class="muted small">PDF, DOCX, MD veya TXT. En çok 10 MB.</span>
+    <input type="file" name="file" aria-label="Teklif dosyası" accept=".pdf,.docx,.md,.txt" required>
+  </div>
+  <div class="toolbar">
+    {{ ui.scope_select(documents, scope) }}
+    <button class="button" data-busy="Teklif inceleniyor">Teklifi kontrol et</button>
+  </div>
+  <p class="muted small">Ücretlidir, birkaç dakika sürebilir.</p>
+</form>
+{% endif %}
+{% if error %}<p class="notice bad" role="alert">{{ error }}</p>{% endif %}
+
+{% if report %}
+{% set groups = [("missing", "Eksik", "Teklifte karşılığı bulunmadı."), ("check", "Kontrol edilmeli", "Kod modelin kararını doğrulayamadı. Bunlara siz bakın."), ("covered", "Teklifte var", "Teklifte birebir geçen bir alıntıyla doğrulandı."), ("not_applicable", "Teklifte aranmaz", "Model bu işlerin teklifte yazmasını beklemiyor.")] %}
+<div class="group">
+  <h2>{{ offer_name }}</h2>
+  <p class="meta"><span>{{ document.title }}, {{ document.version_date | tr_date }} sürümüne göre</span><span>{{ ui.money(report.cost_usd) }}</span></p>
+  <nav class="counts" aria-label="Sonuç grupları">
+    {% for status, heading, _ in groups %}<a class="{{ status }}" href="#{{ status }}"><b>{{ report.of(status) | length }}</b> {{ heading }}</a>{% endfor %}
+  </nav>
+</div>
+{% for status, heading, hint in groups if report.of(status) %}
+<section class="group" id="{{ status }}">
+  <h2>{{ heading }} ({{ report.of(status) | length }})</h2>
+  <p class="muted">{{ hint }}</p>
+  <div class="clauses">
+    {% for f in report.of(status) %}
+    <details class="clause">
+      <summary><span class="number">{{ f.requirement.number }}</span>
+        <span class="what"><strong>{{ f.work }}</strong><br><span class="muted">{{ f.reason }}</span></span>
+        <span class="tag {{ status }}">{{ heading | lower }}</span></summary>
+      <div class="body">
+        {% if f.quote %}<div><p class="muted small">Teklifte</p><p class="quote">“{{ f.quote }}”</p></div>{% endif %}
+        <div><p class="muted small">Şartnamede, Madde {{ f.requirement.number }}, {{ f.requirement.page_label }}</p>
+          <p class="document-text">{{ f.requirement.text }}</p></div>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

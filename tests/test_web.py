@@ -57,7 +57,7 @@ def client(
 
 def test_question_shows_clause_page_and_trace(client: TestClient) -> None:
     html = client.post("/ask", data={"question": "iş programı kaç gün", "scope": "demo"}).text
-    assert "Madde 1.1" in html
+    assert "<small>Madde</small>1.1" in html
     assert "sayfa bilgisi yok" in html
     assert "&lt;b&gt;Yirmi gün" in html  # model output is escaped
     assert "iş programı kaç gün" in client.get("/traces").text
@@ -74,12 +74,19 @@ def test_comparison_and_explanation(client: TestClient) -> None:
     assert "Süre uzatıldı." in client.get("/compare", params=versions).text
 
 
+def test_comparison_without_parameters_shows_the_two_newest_versions(client: TestClient) -> None:
+    html = client.get("/compare").text
+    assert "<ins>yirmi</ins>" in html
+    assert 'href="#madde-1"' in html  # changed article in the overview
+    assert 'href="#madde-3"' not in html  # unchanged
+
+
 def test_offer(client: TestClient) -> None:
     response = client.post(
         "/offer", data={"scope": "demo"}, files={"file": ("teklif.md", "İş programı sunulur.")}
     )
     assert "Eksik (1)" in response.text
-    assert "Madde 2.1" in response.text
+    assert "Madde 2.1, " in response.text
 
 
 def test_offer_without_a_working_model_is_an_error_not_a_list(client: TestClient) -> None:
@@ -106,7 +113,7 @@ def test_upload_then_same_file_again(client: TestClient, tmp_path: Path) -> None
         for _ in range(2)
     ]
     assert "1 fıkra, 1 parça kaydedildi." in messages[0]
-    assert "Ek Şartname, 2026-02-01 (güncel)" in messages[0]
+    assert "01.02.2026" in messages[0]
     assert "zaten kayıtlı" in messages[1]
 
 
@@ -128,6 +135,12 @@ def test_scanned_upload_is_explained(
     [
         ("GET", "/health", None, 200),
         ("GET", "/", None, 200),
+        ("GET", "/compare", None, 200),
+        ("GET", "/offer", None, 200),
+        ("GET", "/documents", None, 200),
+        ("GET", "/traces", None, 200),
+        ("GET", "/static/app.css", None, 200),
+        ("GET", "/static/fonts/archivo-latin-ext.woff2", None, 200),
         ("GET", "/traces/999999", None, 404),
         ("GET", "/compare?spec=yok&old=2024-01-01&new=2026-01-01", None, 404),
         ("POST", "/ask", {"question": " ", "scope": "demo"}, 422),

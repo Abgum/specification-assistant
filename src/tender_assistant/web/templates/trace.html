@@ -1,33 +1,40 @@
 {% extends "base.html" %}
 {% block title %}İz {{ trace.id }}{% endblock %}
 {% block content %}
-<section>
-  <h2>{{ trace.question }}</h2>
-  <p class="muted">{{ trace.created_at.strftime("%Y-%m-%d %H:%M %Z") }}, {{ trace.spec_key }} {{ trace.version_date }} sürümü</p>
+{% set spec = documents | selectattr("spec_key", "equalto", trace.spec_key) | first %}
+<div>
+  <p class="back"><a href="/traces">Tüm kayıtlar</a></p>
+  <h1>{{ trace.question }}</h1>
+  <p class="lead">{{ spec.title if spec else trace.spec_key }}, {{ trace.version_date | tr_date }} sürümü. {{ trace.created_at.strftime("%d.%m.%Y %H:%M %Z") }}</p>
+</div>
+<dl class="facts">
+  <div><dt>Sonuç</dt><dd><span class="tag {{ trace.outcome }}">{{ ui.outcome_names[trace.outcome] }}</span></dd></div>
+  <div><dt>Süre</dt><dd>{{ ui.seconds(trace.duration_ms) }}</dd></div>
+  <div><dt>Maliyet</dt><dd>{{ ui.money(trace.cost_usd) }}</dd></div>
+  <div><dt>Token</dt><dd>{{ trace.input_tokens }} girdi, {{ trace.output_tokens }} çıktı</dd></div>
+  <div><dt>Model</dt><dd>{{ trace.model }}</dd></div>
+</dl>
+{% if trace.detail %}<p class="notice bad">{{ trace.detail }}</p>{% endif %}
+{% if trace.answer %}
+<section class="group"><h2>Model çıktısı</h2><p class="answer-text">{{ trace.answer }}</p></section>
+{% endif %}
+<section class="group">
+  <h2>Modele verilen parçalar</h2>
+  <p class="muted">Arama: {{ {"hybrid": "hibrit", "vector": "yalnızca vektör", "keyword": "yalnızca kelime"}[trace.search_mode] }}. Renkli satırlar cevapta kullanıldı. Sıra boşsa o arama parçayı adaylar arasında bulmadı.</p>
+  {% set top = trace.retrieved | map(attribute="score") | max if trace.retrieved else 0 %}
   <div class="scroll"><table>
-    <tr><th>Sonuç</th><td>{{ trace.outcome }}{% if trace.detail %}: {{ trace.detail }}{% endif %}</td></tr>
-    <tr><th>Model çıktısı</th><td>{{ trace.answer or "(boş)" }}</td></tr>
-    <tr><th>Model</th><td>{{ trace.model }}</td></tr>
-    <tr><th>Token</th><td>{{ trace.input_tokens }} girdi, {{ trace.output_tokens }} çıktı</td></tr>
-    <tr><th>Maliyet</th><td>{{ "$%.4f" | format(trace.cost_usd) if trace.cost_usd is not none else "bilinmiyor" }}</td></tr>
-    <tr><th>Süre</th><td>{{ "%.1f" | format(trace.duration_ms / 1000) }} sn</td></tr>
-  </table></div>
-</section>
-<section>
-  <h2>Modele verilen parçalar ({{ trace.search_mode }})</h2>
-  <p class="muted">Sıra boşsa o arama bu parçayı ilk adaylar arasında bulmadı.</p>
-  <div class="scroll"><table>
-    <tr><th>#</th><th>Madde</th><th class="num">RRF</th><th class="num">Vektör sırası</th><th class="num">Benzerlik</th><th class="num">Kelime sırası</th><th class="num">ts_rank</th><th>Kullanıldı</th></tr>
-    {% for c in trace.retrieved %}
-    <tr><td>{{ loop.index }}</td>
-      <td><details><summary>{{ c.number }} {{ c.title }}{{ " (soruda geçiyor)" if c.direct }}</summary><p class="clause">{{ c.text }}</p></details></td>
-      <td class="num">{{ "%.4f" | format(c.score) }}</td>
+    <thead><tr><th>Madde</th><th>RRF puanı</th><th class="num">Vektör sırası</th><th class="num">Benzerlik</th><th class="num">Kelime sırası</th><th class="num">ts_rank</th></tr></thead>
+    <tbody>{% for c in trace.retrieved %}
+    <tr {% if c.chunk_id in trace.source_ids %}class="used"{% endif %}>
+      <td><details><summary><strong>{{ c.number }}</strong> {{ c.title }}</summary><p class="document-text">{{ c.text }}</p></details>
+        {% if c.chunk_id in trace.source_ids %}<span class="tag answered">cevapta kullanıldı</span>{% endif %}
+        {% if c.direct %}<span class="tag">soruda geçiyor</span>{% endif %}</td>
+      <td>{{ "%.4f" | format(c.score) }}<span class="bar" style="--share: {{ (100 * c.score / top) | round(1) if top else 0 }}%"></span></td>
       <td class="num">{{ c.vector_rank or "" }}</td>
       <td class="num">{{ "%.3f" | format(c.vector_score) if c.vector_score is not none }}</td>
       <td class="num">{{ c.keyword_rank or "" }}</td>
-      <td class="num">{{ "%.3f" | format(c.keyword_score) if c.keyword_score is not none }}</td>
-      <td>{{ "evet" if c.chunk_id in trace.source_ids }}</td></tr>
-    {% endfor %}
+      <td class="num">{{ "%.3f" | format(c.keyword_score) if c.keyword_score is not none }}</td></tr>
+    {% endfor %}</tbody>
   </table></div>
 </section>
 {% endblock %}

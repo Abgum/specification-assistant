@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Sürüm karşılaştır{% endblock %}
+{% macro preview(change) %}
+{% if change.kind == "changed" %}
+{% for s in (change.segments | rejectattr("kind", "equalto", "equal") | list)[:4] %}{% if s.kind == "deleted" %}<del>{{ s.text | truncate(70) }}</del>{% else %}<ins>{{ s.text | truncate(70) }}</ins>{% endif %} {% endfor %}
+{% elif change.kind == "renumbered" %}<span class="muted">Metin aynı, yalnızca yeri değişti.</span>
+{% else %}{{ (change.new or change.old).rule | truncate(150) }}{% endif %}
+{% endmacro %}
+
+{% block content %}
+<div>
+  <h1>Sürümleri karşılaştırın</h1>
+  <p class="lead">Farkları kod bulur. Model yalnızca bulunan farkı tek cümleyle açıklar.</p>
+</div>
+{% set ns = namespace(any=false) %}
+{% for spec, versions in documents | groupby("spec_key") if versions | length > 1 %}
+{% set ns.any = true %}
+{% set chosen = comparison and comparison.spec == spec %}
+{% set old = comparison.old if chosen else versions[1].version_date %}
+{% set new = comparison.new if chosen else versions[0].version_date %}
+<form class="panel versions" method="get" action="/compare">
+  <input type="hidden" name="spec" value="{{ spec }}">
+  <h2>{{ versions[0].title }}</h2>
+  <label class="field">Eski sürüm
+    <select name="old">{% for v in versions %}<option value="{{ v.version_date }}" {{ "selected" if v.version_date == old }}>{{ v.version_date | tr_date }}</option>{% endfor %}</select></label>
+  <span class="arrow" aria-hidden="true">→</span>
+  <label class="field">Yeni sürüm
+    <select name="new">{% for v in versions %}<option value="{{ v.version_date }}" {{ "selected" if v.version_date == new }}>{{ v.version_date | tr_date }}</option>{% endfor %}</select></label>
+  <button class="button">Karşılaştır</button>
+</form>
+{% endfor %}
+{% if not ns.any %}<p class="notice">Karşılaştırma için aynı şartnamenin iki sürümü gerekir. <a href="/documents">Belgeler</a> sayfasından ikinci sürümü yükleyin.</p>{% endif %}
+
+{% if comparison %}
+<section class="group" aria-label="Madde haritası">
+  <h2>Madde haritası</h2>
+  <p class="muted small">Renkli maddelerde değişiklik var. Tıklayınca o maddeye gider.</p>
+  <ol class="map">
+    {% for a in comparison.articles %}
+    <li>{% if a.kind %}<a class="{{ a.kind }}" href="#madde-{{ a.article }}" title="{{ a.title }}"><span><span class="visually-hidden">Madde </span>{{ a.article }}<span class="visually-hidden">, {{ ui.change_names[a.kind] }}</span></span></a>
+      {% else %}<span title="{{ a.title }}">{{ a.article }}</span>{% endif %}</li>
+    {% endfor %}
+  </ol>
+</section>
+
+{% for problem in problems or [] %}<p class="notice bad" role="alert">{{ problem }}</p>{% endfor %}
+{% if comparison.unexplained %}
+<form class="panel toolbar" method="post" action="/compare/explain">
+  <input type="hidden" name="spec" value="{{ comparison.spec }}">
+  <input type="hidden" name="old" value="{{ comparison.old }}">
+  <input type="hidden" name="new" value="{{ comparison.new }}">
+  <span>{{ comparison.unexplained }} değişikliğin açıklaması henüz yazılmadı. <span class="muted">Ücretlidir, birkaç dakika sürebilir. Bir kez yazılır ve saklanır.</span></span>
+  <button class="button quiet" data-busy="Açıklamalar yazılıyor">Modele açıklat</button>
+</form>
+{% endif %}
+
+<div class="toolbar">
+  <div class="counts" role="group" aria-label="Değişiklik türüne göre süz">
+    <button type="button" data-filter="all" aria-pressed="true">Tümü</button>
+    {% for kind, name in ui.change_names.items() if comparison.counts[kind] %}
+    <button type="button" class="{{ kind }}" data-filter="{{ kind }}" aria-pressed="false"><b>{{ comparison.counts[kind] }}</b> {{ name }}</button>
+    {% endfor %}
+  </div>
+  <button type="button" class="button quiet" data-toggle-all aria-expanded="false">Hepsini aç</button>
+</div>
+<p class="muted">{{ comparison.counts["unchanged"] }} fıkra iki sürümde aynı.</p>
+
+{% for a in comparison.articles if a.kind %}
+<section class="article" id="madde-{{ a.article }}">
+  <h2><span>Madde {{ a.article }}</span> {{ a.title }}</h2>
+  <div class="clauses">
+    {% if a.old_title %}
+    <details class="clause" data-kind="title">
+      <summary><span class="number">{{ a.article }}</span><span class="what"><del>{{ a.old_title }}</del> <ins>{{ a.title }}</ins></span><span class="tag changed">başlık değişti</span></summary>
+      <div class="body"><p class="muted small">Yalnızca madde başlığı. Fıkralardaki değişiklikler ayrıca listelenir.</p></div>
+    </details>
+    {% endif %}
+    {% for change, explanation in a.changes %}
+    <details class="clause" data-kind="{{ change.kind }}">
+      <summary><span class="number">{{ change.label }}</span>
+        <span class="what">{% if explanation %}{{ explanation }}{% else %}{{ preview(change) }}{% endif %}</span>
+        <span class="tag {{ change.kind }}">{{ ui.change_names[change.kind] }}</span></summary>
+      <div class="body">
+        <p class="document-text">{% for s in change.segments %}{% if s.kind == "deleted" %}<del>{{ s.text }}</del>{% elif s.kind == "inserted" %}<ins>{{ s.text }}</ins>{% else %}{{ s.text }}{% endif %} {% endfor %}</p>
+        <p class="muted small">{% if change.old %}Eski: Madde {{ change.old.number }}, {{ change.old.page_label }}. {% endif %}{% if change.new %}Yeni: Madde {{ change.new.number }}, {{ change.new.page_label }}.{% endif %}</p>
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endif %}
+{% endblock %}

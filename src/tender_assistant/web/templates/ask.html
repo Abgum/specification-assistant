@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Soru sor{% endblock %}
+{% block content %}
+<div>
+  <h1>Şartnameye soru sorun</h1>
+  <p class="lead">Cevap yalnızca seçtiğiniz belgeden gelir. Dayandığı madde ve sayfa altında gösterilir.</p>
+</div>
+{% if not documents %}{{ ui.no_documents() }}{% else %}
+<div>
+  <form class="composer" method="post" action="/ask">
+    <label class="visually-hidden" for="question">Soru</label>
+    <textarea id="question" name="question" maxlength="1000" required {{ "autofocus" if not answer }}
+      placeholder="Sorunuzu yazın">{{ question or "" }}</textarea>
+    <div class="composer-bar">
+      {{ ui.scope_select(documents, scope) }}
+      <button class="button" data-busy="Cevap aranıyor">Sor</button>
+    </div>
+  </form>
+  {% if not answer and documents | selectattr("spec_key", "equalto", "yigs") | list %}
+  <ul class="examples" aria-label="Örnek sorular">
+    {% for example in ["Kazı sırasında tarihi eser bulunursa kime ait olur?", "Yüklenici hakediş için başvurmazsa idare hakedişi ne zaman kendisi düzenler?", "Onaylanan malzemelerin numuneleri ne zamana kadar saklanır?", "Betonun basınç dayanımı en az kaç MPa olmalıdır?"] %}
+    <li><button type="button" data-example>{{ example }}</button></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
+{% endif %}
+{% if error %}<p class="notice bad" role="alert">{{ error }}</p>{% endif %}
+
+{% if answer %}
+<section class="answer" role="status" aria-label="Cevap">
+  {% if answer.outcome in ("rejected", "error") %}
+  <p class="notice bad">{{ answer.text }}</p>
+  {% else %}
+  <p class="answer-text">{{ answer.text }}</p>
+  {% endif %}
+  {% if answer.outcome == "not_found" %}
+  <p class="muted">Modele verilen {{ trace.retrieved | length }} parçada bu sorunun cevabı yok. Soruyu başka sözcüklerle sorabilir ya da <a href="/traces/{{ answer.trace_id }}">hangi maddelere bakıldığını</a> görebilirsiniz.</p>
+  {% endif %}
+  {% if answer.sources %}
+  <div class="group">
+    <h2>Dayanak</h2>
+    <div class="clauses">
+      {% for source in answer.sources %}
+      <details class="clause" open>
+        <summary><span class="number"><small>Madde</small>{{ source.number }}</span>
+          <span class="what"><strong>{{ source.title }}</strong><br><span class="muted small">{{ source.version_date | tr_date }} sürümü, {{ source.page_label }}</span></span></summary>
+        <div class="body"><p class="document-text">{{ source.text }}</p></div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+  <p class="meta"><span>{{ ui.seconds(trace.duration_ms) }}</span><span>{{ ui.money(trace.cost_usd) }}</span><a href="/traces/{{ answer.trace_id }}">Bu cevabın izi</a></p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Belgeler{% endblock %}
+{% block content %}
+<div>
+  <h1>Belgeler</h1>
+  <p class="lead">Sorular ve karşılaştırmalar bu şartnameleri kullanır.</p>
+</div>
+{% if message %}<p class="notice good" role="status">{{ message }}</p>{% endif %}
+{% if error %}<p class="notice bad" role="alert">{{ error }}</p>{% endif %}
+{% if documents %}
+<div class="scroll"><table>
+  <thead><tr><th>Şartname</th><th>Sürüm</th><th class="num">Fıkra</th><th class="num">Sayfa</th><th>Dosya</th></tr></thead>
+  <tbody>{% for d in documents %}
+  <tr><td><strong>{{ d.title }}</strong></td>
+    <td>{{ d.version_date | tr_date }} {% if d.is_current %}<span class="tag covered">güncel</span>{% endif %}</td>
+    <td class="num">{{ d.clause_count }}</td>
+    <td class="num">{% if d.page_count %}{{ "~" if d.pages_are_approximate }}{{ d.page_count }}{% endif %}</td>
+    <td class="muted">{{ d.filename }}</td></tr>
+  {% endfor %}</tbody>
+</table></div>
+{% endif %}
+<section class="group">
+  <h2>Şartname yükleyin</h2>
+  <form class="panel form-grid" method="post" action="/documents" enctype="multipart/form-data">
+    <div class="drop wide">
+      <strong data-empty="Şartnameyi seçin ya da buraya bırakın">Şartnameyi seçin ya da buraya bırakın</strong>
+      <span class="muted small">Metin içeren PDF veya DOCX. Taranmış belge okunamaz. En çok 10 MB.</span>
+      <input type="file" name="file" aria-label="Şartname dosyası" accept=".pdf,.docx" required>
+    </div>
+    <label class="field">Şartname adı <input name="title" list="specs" maxlength="200" required placeholder="Yeni sürüm için aynı adı yazın"></label>
+    <label class="field">Sürüm tarihi <input type="date" name="version_date" required></label>
+    <datalist id="specs">{% for title in documents | map(attribute="title") | unique %}<option value="{{ title }}">{% endfor %}</datalist>
+    <div class="toolbar start wide"><button class="button" data-busy="Belge işleniyor">Yükle</button>
+      <span class="muted small">Yeni bir belgenin işlenmesi birkaç dakika sürebilir.</span></div>
+  </form>
+</section>
+{% endblock %}
