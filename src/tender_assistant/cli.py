@@ -77,6 +77,7 @@ def ingest_folder(folder: Path) -> None:
                 version_date=date.fromisoformat(match["date"]),
                 max_chars=settings.chunking.max_chars,
             )
+            connection.commit()  # a failure in the next file must not undo this one
             state = (
                 f"{result.clause_count} fıkra, {result.chunk_count} parça"
                 if result.created
