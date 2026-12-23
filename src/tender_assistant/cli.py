@@ -61,11 +61,13 @@ def ingest_folder(folder: Path) -> None:
     settings = get_settings()
     create_schema(settings.database_url)
     embedder = build_embedding_provider(settings)
+    print(f"Embedding modeli hazırlanıyor: {settings.embedding.model}", flush=True)
     embedder.prepare()
     with connect(settings.database_url) as connection:
         for path in files:
             match = _FILENAME.fullmatch(path.name)
             assert match is not None
+            print(f"{path.name}: işleniyor (yeni belgede birkaç dakika sürer)", flush=True)
             result = ingest(
                 connection,
                 embedder,
@@ -80,7 +82,7 @@ def ingest_folder(folder: Path) -> None:
                 if result.created
                 else "zaten kayıtlı, yeniden işlenmedi"
             )
-            print(f"{path.name}: {state}")
+            print(f"{path.name}: {state}", flush=True)
 
 
 def eval_retrieval() -> None:
