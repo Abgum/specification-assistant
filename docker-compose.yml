@@ -27,6 +27,30 @@ services:
       timeout: 5s
       retries: 30
 
+  app:
+    build: .
+    # The page has no login, so it is reachable from this computer only.
+    ports: ["127.0.0.1:8100:8100"]
+    env_file:
+      - path: .env  # ANTHROPIC_API_KEY; without it search and comparison still work
+        required: false
+    environment:
+      DATABASE_URL: postgresql://tender:tender@db:5432/tender
+      OLLAMA_URL: http://ollama:11434
+    depends_on:
+      db: { condition: service_healthy }
+      ollama: { condition: service_healthy }
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - import urllib.request as u; u.urlopen("http://127.0.0.1:8100/health")
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 20m  # the first start indexes the documents
+
 volumes:
   db:
   ollama:

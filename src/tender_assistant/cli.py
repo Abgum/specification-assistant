@@ -41,6 +41,7 @@ def main() -> None:
         if arguments.command == "ingest":
             ingest_folder(arguments.folder)
         elif arguments.command == "serve":
+            create_schema(get_settings().database_url)
             uvicorn.run("tender_assistant.web.app:app", host=arguments.host, port=arguments.port)
         elif arguments.eval_command == "retrieval":
             eval_retrieval()
