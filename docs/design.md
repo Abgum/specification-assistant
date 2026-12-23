@@ -31,7 +31,7 @@ src/tender_assistant/
   compare.py              clause matching and diff; model explains the diff
   offers.py               requirement selection, model verdict, verification
   evals/                  dataset, metrics, judge, runner, report
-  web/                    FastAPI app and Jinja templates
+  web/                    FastAPI app, Jinja templates, one style sheet, one script
   cli.py                  `tender ...` commands
 ```
 

@@ -10,6 +10,8 @@ answer rests on. The interface is in Turkish.
 - **Check an offer.** Lists the duties a supplier's offer does not mention, each with the
   clause that requires it. Uncertain cases are listed separately. A person decides.
 
+![Comparison of two versions: an overview of all 51 articles with the changed ones marked](docs/images/compare.png)
+
 Code does everything that code can decide: retrieval, source checks, clause matching and
 diffs. The model only writes text, and what it writes is checked against its input.
 
@@ -69,7 +71,11 @@ flowchart LR
 ```
 
 Every question leaves a trace at `/traces`: retrieved chunks with scores, model, tokens,
-cost, time and outcome. The eval reads the same traces to sort failures into stale data,
+cost, time and outcome.
+
+![Trace of one question: outcome, cost and the eight retrieved clauses with their ranks](docs/images/trace.png)
+
+The eval reads the same traces to sort failures into stale data,
 retrieval error and model error.
 
 More detail: [docs/design.md](docs/design.md). Reasons and rejected options:

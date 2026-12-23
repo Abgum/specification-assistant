@@ -85,8 +85,11 @@ Most clauses do not change between versions. A chunk with identical text and the
 embedding model takes the stored vector. On a CPU, embedding is the slowest step.
 
 ## 16. Server-rendered page, no JavaScript framework
-Three forms and three results do not need client state. Jinja escapes model and document
-text by default, which also closes the HTML injection path. *Given up:* streaming answers.
+A few forms and result lists do not need client state. Jinja escapes model and document
+text by default, which also closes the HTML injection path. `static/app.js` only adds
+convenience (filter, busy state); every form works without it. Fonts are served by the
+application, so opening a page sends no request to a third party. *Given up:* streaming
+answers.
 
 ## 17. Paid actions are visible
 Explanations of differences are generated only on a button press and stored afterwards.
