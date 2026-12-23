@@ -9,7 +9,7 @@ import psycopg
 import pytest
 
 from tender_assistant.config import Settings, get_settings
-from tender_assistant.db import Connection, connect
+from tender_assistant.db import Connection, connect, create_schema
 from tender_assistant.ingest import ingest
 from tender_assistant.providers.embedding import FakeEmbedding
 from tests.helpers import write_docx
@@ -55,7 +55,9 @@ def database_url() -> Iterator[str]:
         pytest.skip(f"PostgreSQL is not running (docker compose up -d db): {error}")
     with admin:
         admin.execute(f'CREATE DATABASE "{name}"')  # type: ignore[arg-type]
-        yield ADMIN_URL.rsplit("/", 1)[0] + f"/{name}"
+        url = ADMIN_URL.rsplit("/", 1)[0] + f"/{name}"
+        create_schema(url)
+        yield url
         admin.execute(f'DROP DATABASE "{name}" WITH (FORCE)')  # type: ignore[arg-type]
 
 

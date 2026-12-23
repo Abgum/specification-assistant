@@ -81,6 +81,9 @@ class PreparedEmbedding:
         unique = list(dict.fromkeys(texts))
         self._vectors = dict(zip(unique, embedder.embed(unique), strict=True))
 
+    def prepare(self) -> None:
+        pass
+
     def embed(self, texts: list[str]) -> list[list[float]]:
         return [self._vectors[text] for text in texts]
 

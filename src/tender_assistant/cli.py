@@ -6,8 +6,10 @@ import sys
 from datetime import date
 from pathlib import Path
 
+import uvicorn
+
 from tender_assistant.config import get_settings
-from tender_assistant.db import connect
+from tender_assistant.db import connect, create_schema
 from tender_assistant.evals import report, runner
 from tender_assistant.evals.dataset import load_dataset
 from tender_assistant.ingest import ingest
@@ -25,6 +27,9 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     ingest_parser = commands.add_parser("ingest", help="index the documents of a folder")
     ingest_parser.add_argument("folder", type=Path, nargs="?", default=Path("data/raw"))
+    serve_parser = commands.add_parser("serve", help="start the web page")
+    serve_parser.add_argument("--host", default="127.0.0.1")
+    serve_parser.add_argument("--port", type=int, default=8100)
     eval_parser = commands.add_parser("eval", help="measure the system")
     eval_commands = eval_parser.add_subparsers(dest="eval_command", required=True)
     eval_commands.add_parser("retrieval", help="recall and MRR; free")
@@ -35,6 +40,8 @@ def main() -> None:
     try:
         if arguments.command == "ingest":
             ingest_folder(arguments.folder)
+        elif arguments.command == "serve":
+            uvicorn.run("tender_assistant.web.app:app", host=arguments.host, port=arguments.port)
         elif arguments.eval_command == "retrieval":
             eval_retrieval()
         elif arguments.eval_command == "full":
@@ -51,7 +58,9 @@ def ingest_folder(folder: Path) -> None:
     if not files:
         raise DocumentError(f"{folder} içinde <ad>-<YYYY-AA-GG>.pdf|docx biçiminde belge yok.")
     settings = get_settings()
+    create_schema(settings.database_url)
     embedder = build_embedding_provider(settings)
+    embedder.prepare()
     with connect(settings.database_url) as connection:
         for path in files:
             match = _FILENAME.fullmatch(path.name)

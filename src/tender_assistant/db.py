@@ -10,11 +10,14 @@ from psycopg.rows import DictRow, dict_row
 Connection = psycopg.Connection[DictRow]
 
 
+def create_schema(url: str) -> None:
+    """Create missing tables. Called once at start-up, not per connection."""
+    with psycopg.connect(url) as connection:
+        connection.execute(files("tender_assistant").joinpath("schema.sql").read_text("utf-8"))
+
+
 def connect(url: str) -> Connection:
-    """Open a connection. The schema is created if it does not exist yet."""
     connection: Connection = psycopg.connect(url, row_factory=dict_row)
-    connection.execute(files("tender_assistant").joinpath("schema.sql").read_text("utf-8"))
-    connection.commit()
     register_vector(connection)
     return connection
 

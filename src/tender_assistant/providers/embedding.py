@@ -21,6 +21,9 @@ class EmbeddingProvider(Protocol):
     @property
     def model(self) -> str: ...
 
+    def prepare(self) -> None:
+        """Make sure the model is available. May download it."""
+
     def embed(self, texts: list[str]) -> list[list[float]]: ...
 
 
@@ -29,6 +32,16 @@ class OllamaEmbedding:
         self.model = model
         self._dimensions = dimensions
         self._client = httpx.Client(base_url=url, timeout=300)
+
+    def prepare(self) -> None:
+        """Download the model on first use; returns at once if it is there."""
+        try:
+            response = self._client.post(
+                "/api/pull", json={"model": self.model, "stream": False}, timeout=None
+            )
+            response.raise_for_status()
+        except httpx.HTTPError as error:
+            raise EmbeddingError(f"Ollama modeli hazırlanamadı ({self.model}): {error}") from error
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         vectors: list[list[float]] = []
@@ -64,6 +77,9 @@ class FakeEmbedding:
 
     def __init__(self, dimensions: int) -> None:
         self._dimensions = dimensions
+
+    def prepare(self) -> None:
+        pass
 
     def embed(self, texts: list[str]) -> list[list[float]]:
         return [self._embed_one(text) for text in texts]
