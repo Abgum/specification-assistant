@@ -73,7 +73,9 @@ class RetrievedChunk:
     text: str
     score: float
     vector_rank: int | None = None
+    vector_score: float | None = None
     keyword_rank: int | None = None
+    keyword_score: float | None = None
     direct: bool = False
 
     @property
