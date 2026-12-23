@@ -179,9 +179,15 @@ class TestRun:
 
     def test_report_shows_review_state(self, run: tuple[Run, Dataset]) -> None:
         text = render(*[run[0], run[0]], run[1])
-        assert "**0 reviewed by a human**" in text
+        assert "drafts (awaiting human review)" in text
         assert "| Hybrid (RRF) |" in text
-        assert "has **not been run yet**" in render(run[0], None, run[1])
+        assert "Correct answer" in text
+
+    def test_report_has_no_empty_answer_columns(self, run: tuple[Run, Dataset]) -> None:
+        text = render(run[0], None, run[1])
+        assert "| Search | recall@5 | MRR |\n" in text
+        assert "–" not in text
+        assert "questions that have an answer in the document" in text
 
     def test_estimate_covers_all_calls(
         self, two_versions: Connection, embedder: FakeEmbedding, settings: Settings

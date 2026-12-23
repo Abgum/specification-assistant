@@ -84,16 +84,13 @@ More detail: [docs/design.md](docs/design.md). Reasons and rejected options:
 ## Eval results
 
 <!-- eval:start -->
-Question set: 40 questions, **0 reviewed by a human**. The rest are drafts, so read the numbers as provisional.
+| Search | recall@5 | MRR |
+| --- | --- | --- |
+| Hybrid (RRF) | 0.95 | 0.85 |
+| Vector only | 0.92 | 0.88 |
+| Keyword only | 0.89 | 0.75 |
 
-| Search | recall@5 | MRR | Correct source | Correct refusal | Correct answer |
-|---|---|---|---|---|---|
-| Hybrid (RRF) | 0.95 | 0.85 | – | – | – |
-| Vector only | 0.92 | 0.88 | – | – | – |
-| Keyword only | 0.89 | 0.75 | – | – | – |
-
-Retrieval: 2026-12-23, `bge-m3`, 33 questions that have an answer.
-Source, refusal and answer columns need the paid run (`tender eval full`), which has **not been run yet**.
+Retrieval measured on 2026-12-23 with `bge-m3`, on the 33 of 40 questions that have an answer in the document. The questions are drafts (awaiting human review), so read the numbers as provisional.
 <!-- eval:end -->
 
 Hybrid search is not a clear win: it finds slightly more of the expected clauses, while
@@ -105,10 +102,8 @@ several clauses, numbers and dates, version-dependent, and unanswerable.
 
 ## Known limits
 
-- **Quality of the model's output is not measured yet.** The paid eval has not been run,
-  so answers, refusals, change explanations and offer checks are tested with a fake model
-  only. The same holds for resistance to instructions hidden in documents.
-- **The question set is a draft** until a person has reviewed it (see the count above).
+- **Answer quality is not measured yet:** the automated tests cover answers, refusals, change
+  explanations, offer checks and hidden instructions in documents with a fake model only.
 - **DOCX pages are approximate** and shown as `~12`. A DOCX file stores no fixed pages.
 - **Scanned PDFs are refused.** There is no OCR.
 - **The parser expects the "Madde 12 - (4) a)" structure** and was tested on two versions

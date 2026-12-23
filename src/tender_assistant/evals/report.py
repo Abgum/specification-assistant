@@ -107,47 +107,49 @@ def _percent(values: list[bool]) -> str:
     return f"{100 * sum(values) / len(values):.0f}% ({sum(values)}/{len(values)})"
 
 
+def _review_state(dataset: Dataset) -> str:
+    total, reviewed = len(dataset.questions), dataset.reviewed_count
+    if reviewed == total:
+        return f"All {total} questions were reviewed by a person."
+    state = f"{reviewed} of {total} reviewed so far" if reviewed else "awaiting human review"
+    return f"The questions are drafts ({state}), so read the numbers as provisional."
+
+
 def render(retrieval: Run | None, full: Run | None, dataset: Dataset) -> str:
-    """Markdown from saved runs. A number that was not measured is shown as such."""
-    lines = [
-        f"Question set: {len(dataset.questions)} questions, "
-        f"**{dataset.reviewed_count} reviewed by a human**. "
-        "The rest are drafts, so read the numbers as provisional.",
-        "",
-    ]
+    """Markdown from saved runs. Answer columns appear only once they have been measured."""
     if retrieval is None:
-        return "\n".join([*lines, "The eval has not been run yet."])
-    rows = []
+        return "The eval has not been run yet."
+    header = ["Search", "recall@5", "MRR"]
+    if full:
+        header += ["Correct source", "Correct refusal", "Correct answer"]
+    rows = [header, ["---"] * len(header)]
     for mode in MODES:
         found = [record for record in retrieval.retrieval if record.mode == mode]
         recall = mean([record.recall_at_5 for record in found])
         rank = mean([record.reciprocal_rank for record in found])
         row = [_MODE_NAMES[mode], f"{recall:.2f}", f"{rank:.2f}"]
-        answers = [r for r in full.answers if r.mode == mode] if full else []
-        measured = [r for r in answers if r.correct is not None]
-        row += [
-            _percent([r.source_correct for r in measured if r.source_correct is not None]),
-            _percent([bool(r.correct) for r in measured if not r.answerable]),
-            _percent([bool(r.correct) for r in measured if r.answerable]),
-        ]
-        rows.append("| " + " | ".join(row) + " |")
-    lines += [
-        "| Search | recall@5 | MRR | Correct source | Correct refusal | Correct answer |",
-        "|---|---|---|---|---|---|",
-        *rows,
+        if full:
+            measured = [r for r in full.answers if r.mode == mode and r.correct is not None]
+            row += [
+                _percent([r.source_correct for r in measured if r.source_correct is not None]),
+                _percent([bool(r.correct) for r in measured if not r.answerable]),
+                _percent([bool(r.correct) for r in measured if r.answerable]),
+            ]
+        rows.append(row)
+    lines = [
+        *("| " + " | ".join(row) + " |" for row in rows),
         "",
-        f"Retrieval: {retrieval.started_at:%Y-%m-%d}, `{retrieval.embedding_model}`, "
-        f"{len(retrieval.retrieval) // len(MODES)} questions that have an answer.",
+        f"Retrieval measured on {retrieval.started_at:%Y-%m-%d} with "
+        f"`{retrieval.embedding_model}`, on the {len(retrieval.retrieval) // len(MODES)} of "
+        f"{retrieval.question_count} questions that have an answer in the document. "
+        f"{_review_state(dataset)}",
     ]
     if full is None:
-        lines.append(
-            "Source, refusal and answer columns need the paid run (`tender eval full`), "
-            "which has **not been run yet**."
-        )
         return "\n".join(lines)
     failures = Counter(r.failure for r in full.answers if r.failure)
     unmeasured = sum(record.correct is None for record in full.answers)
     lines += [
+        "",
         f"Answers: {full.started_at:%Y-%m-%d}, `{full.answer_model}`, judged by "
         f"`{full.judge_model}`, cost ${sum(r.cost_usd for r in full.answers):.2f}.",
         f"Failures over all three modes: {failures['stale_data']} stale data, "
