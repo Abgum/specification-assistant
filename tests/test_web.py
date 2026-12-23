@@ -1,5 +1,6 @@
 import json
 from collections.abc import Iterator
+from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -13,7 +14,7 @@ from tender_assistant.offers import Verdict, Verdicts
 from tender_assistant.providers.embedding import FakeEmbedding
 from tender_assistant.providers.llm import FakeLLM, LLMError
 from tender_assistant.web.app import app, embedding_provider, llm_provider
-from tests.helpers import write_blank_pdf
+from tests.helpers import write_blank_pdf, write_docx
 
 pytestmark = pytest.mark.db
 
@@ -92,6 +93,21 @@ def test_offer_without_a_working_model_is_an_error_not_a_list(client: TestClient
     assert response.status_code == 503
     assert "Claude API anahtarı yok." in response.text
     assert "Kontrol edilmeli (" not in response.text
+
+
+def test_upload_then_same_file_again(client: TestClient, tmp_path: Path) -> None:
+    path = write_docx(tmp_path / "ek.docx", ["Kapsam", "Madde 1 - (1) Bu şartname örnektir."])
+    messages = [
+        client.post(
+            "/documents",
+            data={"title": "Ek Şartname", "version_date": "2026-02-01"},
+            files={"file": ("ek.docx", path.read_bytes())},
+        ).text
+        for _ in range(2)
+    ]
+    assert "1 fıkra, 1 parça kaydedildi." in messages[0]
+    assert "Ek Şartname, 2026-02-01 (güncel)" in messages[0]
+    assert "zaten kayıtlı" in messages[1]
 
 
 def test_scanned_upload_is_explained(
