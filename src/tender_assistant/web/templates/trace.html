@@ -3,7 +3,7 @@
 {% block content %}
 <section>
   <h2>{{ trace.question }}</h2>
-  <p class="muted">{{ trace.created_at.strftime("%Y-%m-%d %H:%M") }}, {{ trace.spec_key }} {{ trace.version_date }} sürümü</p>
+  <p class="muted">{{ trace.created_at.strftime("%Y-%m-%d %H:%M %Z") }}, {{ trace.spec_key }} {{ trace.version_date }} sürümü</p>
   <div class="scroll"><table>
     <tr><th>Sonuç</th><td>{{ trace.outcome }}{% if trace.detail %}: {{ trace.detail }}{% endif %}</td></tr>
     <tr><th>Model çıktısı</th><td>{{ trace.answer or "(boş)" }}</td></tr>
