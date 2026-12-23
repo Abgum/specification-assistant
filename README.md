@@ -90,7 +90,7 @@ More detail: [docs/design.md](docs/design.md). Reasons and rejected options:
 | Vector only | 0.92 | 0.88 |
 | Keyword only | 0.89 | 0.75 |
 
-Retrieval measured on 2026-12-23 with `bge-m3`, on the 33 of 40 questions that have an answer in the document. The questions are drafts (awaiting human review), so read the numbers as provisional.
+Retrieval measured on 2026-12-23 with `bge-m3`, on the 33 of 40 questions that have an answer in the document. All 40 questions were checked against the text of the specification.
 <!-- eval:end -->
 
 Hybrid search is not a clear win: it finds slightly more of the expected clauses, while

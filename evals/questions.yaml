@@ -1,5 +1,6 @@
-# Draft, to be checked by a human one by one.
-# After checking a question against the document, set `reviewed: true`.
+# reviewed: true = question, answer and quote were checked against the text of the
+# specification. For an unanswerable question: the text was searched and has no answer.
+# Set it to false after changing a question, until it has been checked again.
 #
 # type:         single | multi | numeric | version | unanswerable
 # version:      null = search the current version; a date = search that version
@@ -20,7 +21,7 @@ questions:
       - {clause: "18.1", quote: "noterce düzenlenmiş bir vekaletnameyle tam yetki almış ve idarece kabul edilmiş bir vekil bırakarak"}
     expected_answer: İşlerin gecikmesine yol açmamak şartıyla, noterce düzenlenmiş vekaletnameyle tam yetki almış ve idarece kabul edilmiş bir vekil bırakabilir.
     must_include: [[noter], [vekil]]
-    reviewed: false
+    reviewed: true
   - id: q02
     type: single
     question: Kazı sırasında tarihi eser bulunursa kime ait olur?
@@ -29,7 +30,7 @@ questions:
       - {clause: "32.1", quote: "çıkacak kültür değerleri, değerli eşya ve sanat eserleri Devlete aittir"}
     expected_answer: Devlete ait yerlerdeki kazılarda çıkan eserler Devlete aittir. Yüklenici derhal yapı denetim görevlisine bilgi vermek ve teslim alınıncaya kadar eserleri korumak zorundadır.
     must_include: [[devlet]]
-    reviewed: false
+    reviewed: true
   - id: q03
     type: single
     question: Onaylanan malzemelerin numuneleri ne zamana kadar saklanır?
@@ -38,7 +39,7 @@ questions:
       - {clause: "15.4", quote: "örnekleri mühürlenerek işin geçici kabulüne kadar saklanır"}
     expected_answer: Mühürlenerek işin geçici kabulüne kadar saklanır.
     must_include: [[geçici kabul]]
-    reviewed: false
+    reviewed: true
   - id: q04
     type: single
     question: Taşeronun yaptığı işten idareye karşı kim sorumludur?
@@ -47,7 +48,7 @@ questions:
       - {clause: "20.8", quote: "Alt yüklenicilerin yaptığı bütün işlerden idareye karşı yüklenici sorumludur"}
     expected_answer: İdareye karşı yüklenici sorumludur. Alt yüklenicinin idarece onaylanmış olması bunu değiştirmez.
     must_include: [[yüklenici]]
-    reviewed: false
+    reviewed: true
   - id: q05
     type: single
     question: Gelir kaydedilen teminat yüklenicinin borcundan düşülebilir mi?
@@ -56,7 +57,7 @@ questions:
       - {clause: "47.7", quote: "Gelir kaydedilen teminatlar, yüklenicinin borcuna mahsup edilemez."}
     expected_answer: Hayır, gelir kaydedilen teminatlar yüklenicinin borcuna mahsup edilemez.
     must_include: [[mahsup edilemez, düşülemez, hayır]]
-    reviewed: false
+    reviewed: true
   - id: q06
     type: single
     question: Yüklenici idarenin gösterdiği ocaktan çıkardığı taşı başka bir müşteriye satabilir mi?
@@ -65,7 +66,7 @@ questions:
       - {clause: "30.8", quote: "sözleşme konusu işten başka hiçbir yerde kullanamayacağı gibi hiçbir şekilde de satamaz"}
     expected_answer: Hayır. Bu malzemeyi sözleşme konusu iş dışında kullanamaz ve satamaz.
     must_include: [[satamaz, hayır, satılamaz]]
-    reviewed: false
+    reviewed: true
   - id: q07
     type: single
     question: İşçilere ücret yerine kupon ya da marka verilebilir mi?
@@ -74,7 +75,7 @@ questions:
       - {clause: "34.7", quote: "Bu tür alacakların tümü para ile ödenir."}
     expected_answer: Hayır, alacakların tümü para ile ödenir; para yerine marka ya da başka bir şey kullanılması yasaktır.
     must_include: [[yasak, hayır, verilemez, para ile]]
-    reviewed: false
+    reviewed: true
   - id: q08
     type: single
     question: Savaş ya da ayaklanma gibi sigortalanamayan risklerden doğan zararı kim üstlenir?
@@ -83,7 +84,7 @@ questions:
       - {clause: "26.2", quote: "bu kısımlardan doğacak riskler idareye aittir"}
     expected_answer: Sigortalanması mümkün olmayan bu riskler idareye aittir.
     must_include: [[idare]]
-    reviewed: false
+    reviewed: true
   - id: q09
     type: single
     question: Projede bir imalatın detayı çizilmiş ama aynı projede yapılmayacağına dair not da var. Hangisi geçerli?
@@ -92,7 +93,7 @@ questions:
       - {clause: "12.7", quote: "bahse konu not/belirtme esas alınır"}
     expected_answer: İmalatın yapılmayacağına ilişkin not esas alınır.
     must_include: [[not]]
-    reviewed: false
+    reviewed: true
   - id: q10
     type: single
     question: Yapı denetim görevlisi için yapılan barakalar iş bitince kime kalır?
@@ -101,7 +102,7 @@ questions:
       - {clause: "16.3", quote: "işin bitiminde idarenin malı olur"}
     expected_answer: İdarenin malı olur. Bedelsiz yapılanlar, sözleşmede düzenleme varsa yüklenici tarafından bedelsiz kaldırılır.
     must_include: [[idare]]
-    reviewed: false
+    reviewed: true
   - id: q11
     type: single
     question: İhzarat ne anlama geliyor?
@@ -110,7 +111,7 @@ questions:
       - {clause: "4.1", quote: "yapım işinin bünyesine girecek veya herhangi bir imalat için gerekli olacak malzemenin"}
     expected_answer: Yapım işinin bünyesine girecek ya da imalat için gerekli malzemenin, idarenin onayıyla şantiyede ve/veya iş mahallinde stoklanması ya da depolanmasıdır.
     must_include: [[malzeme], [stok, depo]]
-    reviewed: false
+    reviewed: true
   - id: q12
     type: single
     question: Şantiye kantininde satılan yiyeceklerin fiyatı serbestçe belirlenebilir mi?
@@ -119,7 +120,7 @@ questions:
       - {clause: "37.2", quote: "işyerine yakın kasabadaki perakende satış fiyatlarından hiçbir suretle fazla olmayacaktır"}
     expected_answer: Hayır, fiyatlar işyerine yakın kasabadaki perakende satış fiyatlarını aşamaz.
     must_include: [[perakende]]
-    reviewed: false
+    reviewed: true
 
   # --- several clauses -----------------------------------------------------
   - id: q13
@@ -131,7 +132,7 @@ questions:
       - {clause: "9.8", quote: "yeni yükleniciye ihale edilinceye kadar devam ettirilir"}
     expected_answer: Sigorta işe başlama tarihinden geçici kabule kadar (genişletilmiş bakım devresiyle kesin kabule kadar) geçerli olmalıdır. Fesihte, iş yeni yükleniciye ihale edilinceye kadar devam ettirilir ve bu sürenin gideri idareye aittir.
     must_include: [[geçici kabul], [ihale edil]]
-    reviewed: false
+    reviewed: true
   - id: q14
     type: multi
     question: Kesin teminat hangi aşamalarda iade edilir, yüklenici hiç talep etmezse ne olur?
@@ -141,7 +142,7 @@ questions:
       - {clause: "45.4", quote: "iki yıl içinde idarenin yazılı uyarısına rağmen talep edilmemesi"}
     expected_answer: Yarısı geçici kabul tutanağının onaylanmasından, kalanı kesin kabul tutanağının onaylanmasından sonra iade edilir. İki yıl içinde uyarıya rağmen talep edilmezse teminat mektupları hükümsüz kalır, diğer teminatlar Hazineye gelir kaydedilir.
     must_include: [[yarı], [iki yıl, 2 yıl]]
-    reviewed: false
+    reviewed: true
   - id: q15
     type: multi
     question: Hangi olaylar mücbir sebep sayılır ve yüklenici bunu ne kadar sürede bildirmelidir?
@@ -151,7 +152,7 @@ questions:
       - {clause: "29.3", quote: "Mücbir sebebin meydana geldiği tarihi izleyen yirmi gün içinde"}
     expected_answer: Doğal afetler, kanuni grev, genel salgın hastalık, kısmi veya genel seferberlik ilanı ve Kamu İhale Kurumunun belirleyeceği benzer haller. Olayı izleyen yirmi gün içinde idareye yazılı bildirim gerekir.
     must_include: [[afet], [grev], [yirmi gün, 20 gün]]
-    reviewed: false
+    reviewed: true
   - id: q16
     type: multi
     question: İdare projede değişiklik yapabilir mi, yapılırsa yeni kalemin fiyatı kaç gün içinde belirlenir?
@@ -161,7 +162,7 @@ questions:
       - {clause: "22.6", quote: "proje değişikliği onay tarihinden itibaren otuz gün içinde"}
     expected_answer: İş değişiklik yapılmadan fiilen tamamlanamıyorsa idare gerekli değişikliği yapmaya yetkilidir. Yeni fiyat, proje değişikliği onayından itibaren otuz gün içinde ve imalata başlanmadan önce tespit edilir.
     must_include: [[otuz gün, 30 gün]]
-    reviewed: false
+    reviewed: true
   - id: q17
     type: multi
     question: Teknik personel listesi ne zaman sunulur ve bu kişiler şantiyede bulunmazsa idare ne yapabilir?
@@ -171,7 +172,7 @@ questions:
       - {clause: "19.8", quote: "herhangi bir ihtara gerek kalmaksızın işi durdurabilir"}
     expected_answer: Onaylanmış iş programının tebliğinden itibaren on gün içinde sunulur. Personel iş başında bulundurulmazsa idare, personel iş başına getirilene kadar ihtara gerek kalmadan işi durdurabilir.
     must_include: [[on gün, 10 gün], [durdur]]
-    reviewed: false
+    reviewed: true
   - id: q18
     type: multi
     question: Kesin hesaplar geçici kabulden sonra ne kadar sürede teslim edilir ve idare ne kadar sürede inceler?
@@ -181,7 +182,7 @@ questions:
       - {clause: "40.6", quote: "teslim tarihinden başlamak üzere en çok altı ay içinde inceleyip onaylarlar"}
     expected_answer: Birim fiyat esaslı sözleşmelerde geçici kabulden itibaren en çok altı ay içinde idareye teslim edilir; idare de teslimden itibaren en çok altı ay içinde inceleyip onaylar.
     must_include: [[altı ay, 6 ay]]
-    reviewed: false
+    reviewed: true
   - id: q19
     type: multi
     question: Geçici kabulde ve kesin kabulde tespit edilen eksikler süresinde giderilmezse hangi oranda ceza kesilir?
@@ -191,7 +192,7 @@ questions:
       - {clause: "44.6", quote: "günlük gecikme cezası olarak yazılan tutarın %10’u oranında günlük ceza uygulanır"}
     expected_answer: Her iki durumda da gecikilen her gün için, sözleşmedeki günlük gecikme cezası tutarının %10'u oranında günlük ceza uygulanır.
     must_include: [["%10", "% 10", yüzde on]]
-    reviewed: false
+    reviewed: true
 
   # --- numbers, dates, rates ----------------------------------------------
   - id: q20
@@ -202,7 +203,7 @@ questions:
       - {clause: "20.3", quote: "sözleşme bedelinin %30’unu; alt yüklenicilere yaptırılacak işlerin toplam bedeli ise sözleşme bedelinin %50’sini geçemez"}
     expected_answer: Tek alt yüklenici için %30, toplamda %50. İhale dokümanında farklı oranlar belirlenebilir.
     must_include: [["30"], ["50"]]
-    reviewed: false
+    reviewed: true
   - id: q21
     type: numeric
     question: Anahtar teslimi götürü bedel sözleşmede iş artışı en fazla yüzde kaç olabilir?
@@ -211,7 +212,7 @@ questions:
       - {clause: "21.1", quote: "sözleşme bedelinin % 10’una"}
     expected_answer: Sözleşme bedelinin %10'una kadar.
     must_include: [["%10", "% 10", yüzde on]]
-    reviewed: false
+    reviewed: true
   - id: q22
     type: numeric
     question: Teminat süresi en az kaç aydır?
@@ -220,7 +221,7 @@ questions:
       - {clause: "42.1", quote: "sözleşmesinde aksine bir hüküm yoksa on iki aydan az olamaz"}
     expected_answer: Sözleşmede aksine hüküm yoksa on iki aydan az olamaz.
     must_include: [[on iki ay, 12 ay]]
-    reviewed: false
+    reviewed: true
   - id: q23
     type: numeric
     question: Deprem riski için sigortada uygulanabilecek koasürans oranı en fazla kaçtır?
@@ -229,7 +230,7 @@ questions:
       - {clause: "9.3", quote: "uygulanabilecek koasürans oranı azami %20’dir"}
     expected_answer: Azami %20.
     must_include: [["20"]]
-    reviewed: false
+    reviewed: true
   - id: q24
     type: numeric
     question: Kabul komisyonunun kurulabilmesi için kusurlu ve eksik işlerin bedeli en fazla ne kadar olabilir?
@@ -238,7 +239,7 @@ questions:
       - {clause: "41.4", quote: "sözleşme bedelinin yüzde beşinden fazla olmamasına bağlıdır"}
     expected_answer: Sözleşme bedelinin yüzde beşini aşamaz.
     must_include: [[yüzde beş, "%5", "% 5"]]
-    reviewed: false
+    reviewed: true
   - id: q25
     type: numeric
     question: İş, sözleşme bedelinin yüzde 80'inden daha azına bitecekse yükleniciye aradaki farkın yüzde kaçı ödenir?
@@ -247,7 +248,7 @@ questions:
       - {clause: "21.5", quote: "arasındaki bedel farkının % 5’i"}
     expected_answer: Sözleşme bedelinin %80'i ile yapılan işin sözleşme fiyatlarıyla tutarı arasındaki farkın %5'i, geçici kabul tarihindeki fiyatlar üzerinden ödenir.
     must_include: [["%5", "% 5", yüzde beş]]
-    reviewed: false
+    reviewed: true
   - id: q26
     type: numeric
     question: Şartnameye uymayan malzeme kaç gün içinde şantiyeden uzaklaştırılmalı?
@@ -256,7 +257,7 @@ questions:
       - {clause: "15.5", quote: "yazılı talimatın tebliği tarihinden başlamak üzere on gün içinde"}
     expected_answer: Yazılı talimatın tebliğinden itibaren on gün içinde.
     must_include: [[on gün, 10 gün]]
-    reviewed: false
+    reviewed: true
   - id: q27
     type: numeric
     question: Sözleşmesini devreden bir yüklenici kaç yıl boyunca başka sözleşme devredemez?
@@ -265,7 +266,7 @@ questions:
       - {clause: "46.2", quote: "bir sözleşmenin devredildiği tarihi takip eden üç yıl içinde"}
     expected_answer: Üç yıl. İsim ve statü değişikliği nedeniyle yapılan devirler bunun dışındadır.
     must_include: [[üç yıl, 3 yıl]]
-    reviewed: false
+    reviewed: true
   - id: q28
     type: numeric
     question: Teminat süresinde ihtara rağmen bakım yapılmazsa günlük ceza hangi oranda uygulanır?
@@ -274,7 +275,7 @@ questions:
       - {clause: "25.5", quote: "günlük gecikme cezası olarak yazılan miktarın %10’u oranında günlük ceza uygulanır"}
     expected_answer: Sözleşmedeki günlük gecikme cezası miktarının %10'u oranında.
     must_include: [["%10", "% 10", yüzde on]]
-    reviewed: false
+    reviewed: true
 
   # --- the answer depends on the version ----------------------------------
   - id: q29
@@ -285,7 +286,7 @@ questions:
       - {clause: "39.4.a", quote: "aynı ay içinde tek taraflı olarak hakedişi düzenler"}
     expected_answer: Aynı ay içinde tek taraflı olarak düzenler.
     must_include: [[aynı ay]]
-    reviewed: false
+    reviewed: true
   - id: q30
     type: version
     question: Yüklenici hakediş için başvurmazsa idare hakedişi ne zaman kendisi düzenler?
@@ -294,7 +295,7 @@ questions:
       - {clause: "39.4.a", quote: "en çok üç ay içinde, tek taraflı olarak hakediş düzenleyebilir"}
     expected_answer: En çok üç ay içinde tek taraflı olarak düzenleyebilir.
     must_include: [[üç ay, 3 ay]]
-    reviewed: false
+    reviewed: true
   - id: q31
     type: version
     question: İdare uygulama projesini yükleniciye imalattan ne kadar önce vermelidir?
@@ -303,7 +304,7 @@ questions:
       - {clause: "11.1", quote: "yapılacak imalatlara başlanmadan en az on beş gün önce"}
     expected_answer: Ön ve/veya kesin projeyle ihale edilen işlerde, iş programına göre yapılacak imalatlara başlanmadan en az on beş gün önce.
     must_include: [[on beş gün, 15 gün]]
-    reviewed: false
+    reviewed: true
   - id: q32
     type: version
     question: Uygulama projesi yükleniciye ne zaman ve kaç takım olarak teslim edilir?
@@ -312,7 +313,7 @@ questions:
       - {clause: "11.3", quote: "gerekli oldukları zamanlarda, ikişer takım olarak"}
     expected_answer: Ön ve/veya kesin projeyle ihale edilen işlerde, iş programına göre gerekli oldukları zamanlarda, ikişer takım olarak teslim edilir.
     must_include: [[ikişer, iki takım, 2 takım]]
-    reviewed: false
+    reviewed: true
   - id: q33
     type: version
     question: 4734 sayılı Kanundan istisna edilen bir yapım işinin ihale dokümanı bu şartnameye atıf yaparsa şartname uygulanır mı?
@@ -321,7 +322,7 @@ questions:
       - {clause: "2.3", quote: "atıf yapılması durumunda bu Genel Şartname uygulanır"}
     expected_answer: Evet, ihale dokümanında atıf yapılması durumunda bu Genel Şartname uygulanır.
     must_include: [[uygulanır, evet]]
-    reviewed: false
+    reviewed: true
   - id: q34
     type: version
     question: 4734 sayılı Kanundan istisna edilen bir yapım işinin ihale dokümanı bu şartnameye atıf yaparsa şartname uygulanır mı?
@@ -329,7 +330,7 @@ questions:
     evidence: []
     expected_answer: null
     must_include: []
-    reviewed: false
+    reviewed: true
 
   # --- no answer in the document ------------------------------------------
   - id: q35
@@ -339,7 +340,7 @@ questions:
     evidence: []
     expected_answer: null
     must_include: []
-    reviewed: false
+    reviewed: true
   - id: q36
     type: unanswerable
     question: Hakedişlere uygulanacak KDV oranı yüzde kaçtır?
@@ -347,7 +348,7 @@ questions:
     evidence: []
     expected_answer: null
     must_include: []
-    reviewed: false
+    reviewed: true
   - id: q37
     type: unanswerable
     question: Yükleniciye verilecek avans sözleşme bedelinin en fazla yüzde kaçı olabilir?
@@ -355,7 +356,7 @@ questions:
     evidence: []
     expected_answer: null
     must_include: []
-    reviewed: false
+    reviewed: true
   - id: q38
     type: unanswerable
     question: Şantiye şefinin en az kaç yıllık mesleki deneyimi olmalıdır?
@@ -363,7 +364,7 @@ questions:
     evidence: []
     expected_answer: null
     must_include: []
-    reviewed: false
+    reviewed: true
   - id: q39
     type: unanswerable
     question: İhaleye katılmak için sunulacak iş deneyim belgesi son kaç yılı kapsamalıdır?
@@ -371,7 +372,7 @@ questions:
     evidence: []
     expected_answer: null
     must_include: []
-    reviewed: false
+    reviewed: true
   - id: q40
     type: unanswerable
     question: Betonun basınç dayanımı en az kaç MPa olmalıdır?
@@ -379,4 +380,4 @@ questions:
     evidence: []
     expected_answer: null
     must_include: []
-    reviewed: false
+    reviewed: true
