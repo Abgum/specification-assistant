@@ -12,6 +12,7 @@ dependencies = [
     "fastapi>=0.168.4",
     "httpx>=0.29.0",
     "jinja2>=3.1.6",
+    "numpy>=2.5.5",
     "pdfplumber>=0.11.11",
     "pgvector>=0.5.1",
     "psycopg[binary,pool]>=3.3.10",
